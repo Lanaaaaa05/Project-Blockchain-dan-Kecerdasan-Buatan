@@ -1,0 +1,116 @@
+# KonservaBorneo — DApp Kartu Edukasi Flora Kalimantan
+
+> Proyek Terpadu AI & Blockchain | Kelompok 10 | Politeknik Negeri Samarinda
+> D4 Teknik Informatika Multimedia | MK: Kecerdasan Buatan + Teknologi Blockchain
+
+## Deskripsi Singkat
+
+Aplikasi web terdesentralisasi (DApp) untuk edukasi flora endemik Kalimantan
+melalui kartu edukasi digital berbasis NFT (ERC-1155). Alur:
+
+1. Upload foto flora → klasifikasi AI (CNN MobileNetV2)
+2. Narasi edukasi otomatis (LLM berbasis katalog)
+3. Kurasi dan koreksi oleh kurator manusia
+4. Pin metadata & gambar ke IPFS (Pinata)
+5. Mint kartu NFT ke blockchain (ERC-1155 via MetaMask)
+
+Tiga spesies: **Ulin**, **Anggrek Hitam**, **Kantong Semar**.
+
+## Prasyarat
+
+| Tool | Versi Minimum |
+|------|---------------|
+| Node.js | >= 18 |
+| Python | >= 3.10 |
+| npm | >= 9 |
+| MetaMask | Extension browser |
+| Git | >= 2.x |
+
+## Urutan Menjalankan
+
+### 1. Jalankan Node Lokal (Hardhat)
+
+```bash
+cd 03_Source/contracts
+npm install
+npx hardhat node
+```
+
+### 2. Deploy Kontrak (terminal terpisah)
+
+```bash
+cd 03_Source/contracts
+npx hardhat run scripts/deploy.js --network localhost
+# Salin alamat kontrak ke 03_Source/frontend/src/config/contracts.js
+```
+
+### 3. Konfigurasi & Jalankan Backend AI
+
+```bash
+cd 03_Source/backend
+python -m venv .venv
+# Windows:
+.venv\Scripts\activate
+# Linux/Mac:
+# source .venv/bin/activate
+pip install -r requirements.txt
+uvicorn app.main:app --reload --port 8000
+```
+
+### 4. Jalankan Frontend
+
+```bash
+cd 03_Source/frontend
+npm install
+npm run dev
+# Buka http://localhost:5173
+```
+
+## Struktur Proyek
+
+```
+PakFarman/
+├── 01_Proposal_dan_Matriks/    # Proposal & matriks bukti penilaian
+├── 02_Data_dan_Aset/           # Dataset flora, manifest, katalog fakta
+├── 03_Source/
+│   ├── backend/                # FastAPI, CNN, LLM
+│   ├── contracts/              # Hardhat, Solidity (ERC-1155)
+│   ├── frontend/               # React + Vite + Ethers.js
+│   └── scripts/                # Script utilitas (pin IPFS, deploy, demo)
+├── 04_Portofolio_AI_dan_Blockchain/
+├── 05_Test_dan_Deployment/     # Uji, coverage, deployment log
+├── 06_Laporan_dan_Demo/        # Laporan akhir & video demo
+├── 07_Kontribusi/              # Log kontribusi & deklarasi AI
+├── AGENTS.md                   # Konteks proyek untuk AI assistant
+├── Indeks_Bukti.md             # Indeks semua bukti/artefak
+└── README.md                   # File ini
+```
+
+## Versi Library (diisi setelah instalasi)
+
+| Library | Versi |
+|---------|-------|
+| Node.js | v24.21.0 |
+| Python | 3.14.7 |
+| Hardhat | 2.29.2 |
+| OpenZeppelin Contracts | 5.6.1 |
+| PyTorch / Torch | 2.15.0 |
+| scikit-learn | 1.9.0 |
+| FastAPI | 0.165.0 |
+| Uvicorn | 0.54.0 |
+| React | 18.3.1 |
+| Vite | 5.4.21 |
+| Ethers.js | 6.17.0 |
+
+## Catatan Penting
+
+- Gunakan akun Hardhat default untuk pengembangan lokal, **BUKAN private key asli**.
+- Semua secret disimpan di `.env` (tidak di-commit). Lihat `.env.example` di tiap modul.
+- Untuk Sepolia: jalankan script deploy dengan `--network sepolia` setelah mengisi
+  `SEPOLIA_RPC_URL` dan `DEPLOYER_PRIVATE_KEY` di `.env`.
+
+## Disclaimer
+
+⚠️ **Bukan** alat identifikasi spesies untuk keputusan berisiko.
+**Bukan** penentu tanaman aman dimakan atau berkhasiat obat.
+Prediksi AI dan transaksi blockchain tidak membuktikan kebenaran seluruh metadata.

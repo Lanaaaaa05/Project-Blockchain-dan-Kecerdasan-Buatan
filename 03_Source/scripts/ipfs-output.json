@@ -1,0 +1,49 @@
+{
+  "cardId": 101,
+  "species": "ulin",
+  "image": {
+    "filename": "sesi01_sample_01.jpg",
+    "local_path": "d:\\D\\Development\\Project\\PakFarman\\02_Data_dan_Aset\\dummy_test\\raw\\ulin\\sesi01_sample_01.jpg",
+    "cid": "bafybeidummyimage881a3fa35bd93472c219d3f1704eaf97",
+    "ipfs_uri": "ipfs://bafybeidummyimage881a3fa35bd93472c219d3f1704eaf97",
+    "gateway_url": "https://gateway.pinata.cloud/ipfs/bafybeidummyimage881a3fa35bd93472c219d3f1704eaf97",
+    "is_mock": true
+  },
+  "metadata": {
+    "cid": "bafybeidummymetadata4a289c562aeeb77b962b504e8b28e783",
+    "token_uri": "ipfs://bafybeidummymetadata4a289c562aeeb77b962b504e8b28e783",
+    "gateway_url": "https://gateway.pinata.cloud/ipfs/bafybeidummymetadata4a289c562aeeb77b962b504e8b28e783",
+    "is_mock": true,
+    "content": {
+      "name": "Kartu Edukasi Ulin (Kayu Besi Kalimantan) #101",
+      "description_smp": "Pohon kayu besi khas Kalimantan yang pertumbuhannya sangat lambat namun menghasilkan kayu yang sangat kuat dan tahan terhadap air laut maupun rayap. Pohon ini memiliki peran penting dalam menjaga struktur tanah hutan tropis Kalimantan.",
+      "description_sma": "Eusideroxylon zwageri merupakan spesies pohon kanopi dari famili Lauraceae yang endemik di wilayah Malesia bagian barat, terutama Kalimantan. Kayunya memiliki densitas sangat tinggi dan kandungan senyawa ekstraktif alami yang membuatnya resisten terhadap dekomposisi mikroorganisme dan serangan serangga.",
+      "image": "ipfs://bafybeidummyimage881a3fa35bd93472c219d3f1704eaf97",
+      "category": "Flora Kalimantan",
+      "species": "ulin",
+      "scientific_name": "Eusideroxylon zwageri",
+      "iucn_status": "BELUM_DIISI",
+      "source_license": {
+        "source": "BELUM_DIISI",
+        "license": "Creative Commons / Edukasi Akademik",
+        "access_date": "BELUM_DIISI"
+      },
+      "metadata_version": 1,
+      "label_version": 1,
+      "ai_assistance": {
+        "cnn_model_version": "v1.0.0-mobilenetv2",
+        "llm_grounded_used": true,
+        "classification_label": "ulin"
+      },
+      "disclaimer": "Bukan alat identifikasi spesies untuk keputusan berisiko. Bukan penentu tanaman aman dimakan atau berkhasiat obat.",
+      "created_at": "2026-11-22T07:28:09.594Z"
+    }
+  },
+  "pinning_strategy": {
+    "pinning_executor": "Backend & Script Kurator (Private Secret)",
+    "secret_isolation": "API Secret Pinata hanya disimpan di file .env backend/script, TIDAK PERNAH terekspos ke frontend atau smart contract.",
+    "disaster_recovery": "File gambar asli tersimpan secara terdistribusi di repositori lokal ('02_Data_dan_Aset/raw/'). Jika node publik IPFS mengalami garbage collection, kurator berwenang dapat melakukan re-pinning gambar identik ke jaringan IPFS, menghasilkan hash CID yang persis sama tanpa mengubah tokenURI di blockchain.",
+    "provenance_tracking": "Metadata memuat riwayat versi (metadata_version, label_version) dan status bantuan AI (cnn_model_version, llm_grounded_used)."
+  },
+  "executed_at": "2026-11-22T07:28:09.606Z"
+}

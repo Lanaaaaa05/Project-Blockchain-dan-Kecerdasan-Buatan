@@ -1,0 +1,3 @@
+# Hardhat specific (tambahan dari root .gitignore)
+typechain-types/
+coverage.json

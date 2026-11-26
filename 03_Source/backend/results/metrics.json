@@ -1,0 +1,64 @@
+{
+  "metadata": {
+    "project": "KonservaBorneo",
+    "model_version": "v1.0.0-mobilenetv2",
+    "evaluated_at": "2026-11-21T10:14:56.440298+00:00",
+    "device": "CPU: Intel64 Family 6 Model 151 Stepping 2, GenuineIntel",
+    "num_classes": 3,
+    "classes": [
+      "ulin",
+      "anggrek_hitam",
+      "kantong_semar"
+    ],
+    "manifest_used": "02_Data_dan_Aset/dummy_test/manifest_dummy.csv"
+  },
+  "sample_distribution": {
+    "train": 60,
+    "validation": 15,
+    "test": 30
+  },
+  "experiments_validation": {
+    "a_frozen_val_acc": 0.6666666666666666,
+    "b_finetuned_val_acc": 0.3333333333333333,
+    "chosen_checkpoint": "a_frozen"
+  },
+  "mobilenet_v2_test": {
+    "accuracy": 0.43333333333333335,
+    "macro_f1": 0.40238095238095234,
+    "per_class": {
+      "ulin": {
+        "precision": 0.6428571428571429,
+        "recall": 0.9,
+        "f1_score": 0.75,
+        "test_sample_count": 10
+      },
+      "anggrek_hitam": {
+        "precision": 0.18181818181818182,
+        "recall": 0.2,
+        "f1_score": 0.19047619047619047,
+        "test_sample_count": 10
+      },
+      "kantong_semar": {
+        "precision": 0.4,
+        "recall": 0.2,
+        "f1_score": 0.26666666666666666,
+        "test_sample_count": 10
+      }
+    },
+    "speed_ms": {
+      "avg_preprocessing_ms": 3.5596666661149357,
+      "avg_inference_ms": 80.98621000026469,
+      "device": "CPU: Intel64 Family 6 Model 151 Stepping 2, GenuineIntel"
+    }
+  },
+  "svm_baseline_test": {
+    "accuracy": 0.6,
+    "macro_f1": 0.5892857142857143,
+    "avg_inference_ms": 0.13668333340319805
+  },
+  "misclassifications_summary": {
+    "total_test_errors": 17,
+    "cases_saved": 10,
+    "details_file": "results/misclassifications.json"
+  }
+}

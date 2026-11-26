@@ -1,0 +1,37 @@
+[
+  {
+    "id": "SKENARIO_2_1",
+    "description": "Upload berkas kosong 0 bytes",
+    "expected": "HTTP 400 'Berkas gambar kosong'",
+    "actual": "HTTP 400 'Berkas gambar kosong (0 bytes).'",
+    "status": "LULUS"
+  },
+  {
+    "id": "SKENARIO_2_2",
+    "description": "Upload berkas gambar rusak (header cacat)",
+    "expected": "HTTP 400 'Berkas gambar rusak atau tidak dapat didekode'",
+    "actual": "HTTP 400 'Berkas gambar rusak atau tidak dapat didekode: Berkas gambar rusak atau format tidak didukung: cannot identify image file <_io.BytesIO object at 0x000001C7DBEDE6B0>'",
+    "status": "LULUS"
+  },
+  {
+    "id": "SKENARIO_2_3",
+    "description": "Upload tipe dokumen non-gambar (application/pdf)",
+    "expected": "HTTP 400 'Tipe file tidak didukung'",
+    "actual": "HTTP 400 'Tipe file tidak didukung: application/pdf. Gunakan format JPEG, PNG, atau WebP.'",
+    "status": "LULUS"
+  },
+  {
+    "id": "SKENARIO_3_1",
+    "description": "Health check kesiapan komponen AI dan backend",
+    "expected": "HTTP 200 status='ok', model_loaded=True, llm_available=True",
+    "actual": "HTTP 200 status=ok, model_loaded=True, llm_available=True",
+    "status": "LULUS"
+  },
+  {
+    "id": "SKENARIO_6_1",
+    "description": "Pinning metadata JSON kartu flora ke IPFS",
+    "expected": "HTTP 200 mengembalikan CID berformat IPFS v1 (bafy...)",
+    "actual": "HTTP 200 CID=bafybeidummymetaf1485ce3da1a5d7dde24504ec72b4d4b",
+    "status": "LULUS"
+  }
+]

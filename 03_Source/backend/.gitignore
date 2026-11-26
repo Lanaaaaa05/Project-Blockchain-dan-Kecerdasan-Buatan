@@ -1,0 +1,9 @@
+# Model files (large binaries, jangan di-commit)
+models/*.h5
+models/*.keras
+models/*.pkl
+models/*.pt
+models/*.pth
+models/*.joblib
+!models/.gitkeep
+results/robustness_samples/

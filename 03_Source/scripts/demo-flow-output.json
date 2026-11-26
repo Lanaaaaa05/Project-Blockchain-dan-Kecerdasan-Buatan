@@ -1,0 +1,42 @@
+{
+  "title": "KonservaBorneo — End-to-End Demo Flow Receipt",
+  "timestamp": "2026-11-22T09:35:37.043Z",
+  "network": "hardhat",
+  "contractAddress": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+  "actors": {
+    "admin": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+    "publisher": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+    "curator": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+    "recipient": "0x90F79bf6EB2c4f870365E785982E1f101E93b906"
+  },
+  "cardData": {
+    "cardId": "101",
+    "maxSupply": "50",
+    "tokenURI": "ipfs://bafybeidummymetadata4a289c562aeeb77b962b504e8b28e783",
+    "version": "1",
+    "isApproved": true,
+    "totalIssued": "5"
+  },
+  "mintingResult": {
+    "mintAmount": "5",
+    "recipientBalance": "5"
+  },
+  "transactions": {
+    "createCard": {
+      "txHash": "0x34e7fa007011df1def2fffc17c88028a53cf1f2a46a04ec722fd782bed44ecd6",
+      "gasUsed": "167738",
+      "blockNumber": 4
+    },
+    "approveCard": {
+      "txHash": "0x483d2091ee4e472f474b80c6796cb4aefe8cb5f00ca9c92d9f1a8a2a2d4b3d93",
+      "gasUsed": "30776",
+      "blockNumber": 5
+    },
+    "mintCard": {
+      "txHash": "0xdfd2113163cfcfa538ccf866637f9bff2df95427085f7a5f75d3e03ce4e08370",
+      "gasUsed": "82374",
+      "blockNumber": 6
+    }
+  },
+  "status": "SUKSES_TERVERIFIKASI"
+}

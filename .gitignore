@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+.venv/
+
+# Environment
+.env
+
+# Build / Cache
+artifacts/
+cache/
+coverage/
+dist/
+build/
+typechain-types/
+coverage.json
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+*.egg-info/
+
+# Dummy / Augmented local data
+02_Data_dan_Aset/dummy_test/raw/
+02_Data_dan_Aset/dummy_test/augmented/
+02_Data_dan_Aset/augmented/
+
+# OS
+.DS_Store
+Thumbs.db

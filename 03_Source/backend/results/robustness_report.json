@@ -1,0 +1,49 @@
+{
+  "baseline": {
+    "image": "02_Data_dan_Aset\\dummy_test\\raw\\ulin\\sesi01_sample_01.jpg",
+    "prediction": "tidak yakin / di luar kelas",
+    "confidence": 0.4348,
+    "is_uncertain": true
+  },
+  "perturbations": [
+    {
+      "test_type": "Underexposure (Gelap)",
+      "image_path": "D:\\D\\Development\\Project\\PakFarman\\03_Source\\backend\\results\\robustness_samples\\robust_dark.jpg",
+      "predicted_label": "tidak yakin / di luar kelas",
+      "confidence": 0.3956,
+      "is_uncertain": true
+    },
+    {
+      "test_type": "Overexposure (Terang)",
+      "image_path": "D:\\D\\Development\\Project\\PakFarman\\03_Source\\backend\\results\\robustness_samples\\robust_bright.jpg",
+      "predicted_label": "tidak yakin / di luar kelas",
+      "confidence": 0.4655,
+      "is_uncertain": true
+    },
+    {
+      "test_type": "Heavy Blur",
+      "image_path": "D:\\D\\Development\\Project\\PakFarman\\03_Source\\backend\\results\\robustness_samples\\robust_blur.jpg",
+      "predicted_label": "tidak yakin / di luar kelas",
+      "confidence": 0.4484,
+      "is_uncertain": true
+    }
+  ],
+  "out_of_distribution": [
+    {
+      "test_type": "OOD - Random Noise",
+      "image_path": "D:\\D\\Development\\Project\\PakFarman\\03_Source\\backend\\results\\robustness_samples\\ood_random_noise.jpg",
+      "predicted_label": "tidak yakin / di luar kelas",
+      "confidence": 0.4435,
+      "is_uncertain": true,
+      "properly_rejected": true
+    },
+    {
+      "test_type": "OOD - Blank White",
+      "image_path": "D:\\D\\Development\\Project\\PakFarman\\03_Source\\backend\\results\\robustness_samples\\ood_blank_white.jpg",
+      "predicted_label": "tidak yakin / di luar kelas",
+      "confidence": 0.362,
+      "is_uncertain": true,
+      "properly_rejected": true
+    }
+  ]
+}

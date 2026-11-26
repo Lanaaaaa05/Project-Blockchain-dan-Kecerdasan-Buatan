@@ -1,0 +1,4 @@
+filename,label,sumber_url,lisensi_izin,id_sesi,split
+contoh_ulin_01.jpg,ulin,https://powo.science.kew.org/,CC-BY-4.0,sesi_ulin_01,train
+contoh_anggrek_01.jpg,anggrek_hitam,https://powo.science.kew.org/,CC-BY-4.0,sesi_anggrek_01,val
+contoh_kantong_01.jpg,kantong_semar,https://powo.science.kew.org/,CC-BY-4.0,sesi_kantong_01,test

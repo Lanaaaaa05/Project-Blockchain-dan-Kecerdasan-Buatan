@@ -1,0 +1,92 @@
+[
+  {
+    "index": 12,
+    "filename": "02_Data_dan_Aset/dummy_test/raw/anggrek_hitam/sesi04_sample_03.jpg",
+    "ground_truth": "anggrek_hitam",
+    "predicted": "ulin",
+    "confidence": 0.3371,
+    "is_misclassified": true,
+    "dugaan_penyebab": "Kemiripan tekstur daun dengan latar belakang rimbun atau resolusi rendah"
+  },
+  {
+    "index": 28,
+    "filename": "02_Data_dan_Aset/dummy_test/raw/kantong_semar/sesi04_sample_04.jpg",
+    "ground_truth": "kantong_semar",
+    "predicted": "anggrek_hitam",
+    "confidence": 0.3378,
+    "is_misclassified": true,
+    "dugaan_penyebab": "Kemiripan tekstur daun dengan latar belakang rimbun atau resolusi rendah"
+  },
+  {
+    "index": 11,
+    "filename": "02_Data_dan_Aset/dummy_test/raw/anggrek_hitam/sesi04_sample_02.jpg",
+    "ground_truth": "anggrek_hitam",
+    "predicted": "kantong_semar",
+    "confidence": 0.3509,
+    "is_misclassified": true,
+    "dugaan_penyebab": "Kemiripan tekstur daun dengan latar belakang rimbun atau resolusi rendah"
+  },
+  {
+    "index": 5,
+    "filename": "02_Data_dan_Aset/dummy_test/raw/ulin/sesi02_sample_01.jpg",
+    "ground_truth": "ulin",
+    "predicted": "anggrek_hitam",
+    "confidence": 0.3609,
+    "is_misclassified": true,
+    "dugaan_penyebab": "Kemiripan tekstur daun dengan latar belakang rimbun atau resolusi rendah"
+  },
+  {
+    "index": 10,
+    "filename": "02_Data_dan_Aset/dummy_test/raw/anggrek_hitam/sesi04_sample_01.jpg",
+    "ground_truth": "anggrek_hitam",
+    "predicted": "kantong_semar",
+    "confidence": 0.3654,
+    "is_misclassified": true,
+    "dugaan_penyebab": "Kemiripan tekstur daun dengan latar belakang rimbun atau resolusi rendah"
+  },
+  {
+    "index": 18,
+    "filename": "02_Data_dan_Aset/dummy_test/raw/anggrek_hitam/sesi03_sample_04.jpg",
+    "ground_truth": "anggrek_hitam",
+    "predicted": "ulin",
+    "confidence": 0.3669,
+    "is_misclassified": true,
+    "dugaan_penyebab": "Kemiripan tekstur daun dengan latar belakang rimbun atau resolusi rendah"
+  },
+  {
+    "index": 29,
+    "filename": "02_Data_dan_Aset/dummy_test/raw/kantong_semar/sesi04_sample_05.jpg",
+    "ground_truth": "kantong_semar",
+    "predicted": "anggrek_hitam",
+    "confidence": 0.3753,
+    "is_misclassified": true,
+    "dugaan_penyebab": "Kemiripan tekstur daun dengan latar belakang rimbun atau resolusi rendah"
+  },
+  {
+    "index": 19,
+    "filename": "02_Data_dan_Aset/dummy_test/raw/anggrek_hitam/sesi03_sample_05.jpg",
+    "ground_truth": "anggrek_hitam",
+    "predicted": "ulin",
+    "confidence": 0.38,
+    "is_misclassified": true,
+    "dugaan_penyebab": "Kemiripan tekstur daun dengan latar belakang rimbun atau resolusi rendah"
+  },
+  {
+    "index": 16,
+    "filename": "02_Data_dan_Aset/dummy_test/raw/anggrek_hitam/sesi03_sample_02.jpg",
+    "ground_truth": "anggrek_hitam",
+    "predicted": "kantong_semar",
+    "confidence": 0.3816,
+    "is_misclassified": true,
+    "dugaan_penyebab": "Kemiripan tekstur daun dengan latar belakang rimbun atau resolusi rendah"
+  },
+  {
+    "index": 24,
+    "filename": "02_Data_dan_Aset/dummy_test/raw/kantong_semar/sesi02_sample_05.jpg",
+    "ground_truth": "kantong_semar",
+    "predicted": "anggrek_hitam",
+    "confidence": 0.3885,
+    "is_misclassified": true,
+    "dugaan_penyebab": "Kemiripan tekstur daun dengan latar belakang rimbun atau resolusi rendah"
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "model_version": "v1.0.0-mobilenetv2",
+  "architecture": "MobileNetV2",
+  "input_size": [
+    224,
+    224,
+    3
+  ],
+  "chosen_experiment": "a_frozen",
+  "best_val_accuracy": 0.6666666666666666,
+  "timestamp": "2026-11-21T10:14:49.655746+00:00",
+  "device": "CPU: Intel64 Family 6 Model 151 Stepping 2, GenuineIntel"
+}
