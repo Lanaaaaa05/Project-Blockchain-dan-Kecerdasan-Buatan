@@ -1,0 +1,64 @@
+{
+  "tugas1": {
+    "headerArray": [
+      1,
+      1,
+      "009ed6a11e5d68ad9599bc586b316d7b1729e9a9a58696d2942f690919f644f0",
+      "b7749a691da689e9f353e9a4d8b6fdd8e4298bf0689bf673da489f318e4784aa",
+      1,
+      1700000001,
+      "00ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      36
+    ],
+    "merkleRootDihitungUlang": "b7749a691da689e9f353e9a4d8b6fdd8e4298bf0689bf673da489f318e4784aa",
+    "merkleRootTersimpan": "b7749a691da689e9f353e9a4d8b6fdd8e4298bf0689bf673da489f318e4784aa",
+    "hashHeaderDihitungUlang": "00e2f75a78003e7801eccba5309760d11e66404e304d6f5dae81d1ff142af5b1",
+    "hashTersimpan": "00e2f75a78003e7801eccba5309760d11e66404e304d6f5dae81d1ff142af5b1",
+    "cocok": true,
+    "previousHashSamaDenganHashGenesis": true
+  },
+  "tugas2": [
+    {
+      "langkah": "chain asli",
+      "valid": true,
+      "error": null,
+      "blockIndex": null
+    },
+    {
+      "langkah": "memo diubah, root/hash tidak dihitung ulang",
+      "valid": false,
+      "error": "body commitment mismatch: merkleRoot",
+      "blockIndex": 1
+    },
+    {
+      "langkah": "root dihitung ulang, hash header tidak diperbarui",
+      "valid": false,
+      "error": "block hash mismatch",
+      "blockIndex": 1
+    },
+    {
+      "langkah": "root & hash dihitung ulang tanpa mining (nonce lama)",
+      "valid": false,
+      "error": "invalid proof of work",
+      "blockIndex": 1
+    },
+    {
+      "langkah": "blok 1 ditambang ulang; keturunan (blok 2) belum dibangun ulang",
+      "valid": false,
+      "error": "previous hash mismatch",
+      "blockIndex": 2,
+      "hashBlok1Lama": "00e2f75a78003e7801eccba5309760d11e66404e304d6f5dae81d1ff142af5b1",
+      "hashBlok1Baru": "00f32f269161e8f7c88501bb94fda58fe17e53fea09a6c4097a00fec981d2c88",
+      "nonceLama": 36,
+      "nonceBaru": 179
+    },
+    {
+      "langkah": "blok 2 ikut dibangun ulang",
+      "valid": true,
+      "error": null,
+      "blockIndex": null,
+      "hashBlok2Lama": "00130f1ac34e862e86a9a9c18781b65249cabae8d35123bfe5244294205ae6ee",
+      "hashBlok2Baru": "0085cd3595dd74932e5c8b0ce63c5958c504acc1cf7baeaf128305fc4800d5ea"
+    }
+  ]
+}

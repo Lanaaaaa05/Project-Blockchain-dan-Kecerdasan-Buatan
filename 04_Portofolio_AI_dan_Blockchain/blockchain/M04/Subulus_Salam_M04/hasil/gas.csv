@@ -1,0 +1,15 @@
+aksi,environment,tx_hash,block,status,gas_limit,gas_used,effective_gas_price_wei,fee_wei,fee_eth,catatan
+deploy HelloWorld,"Hardhat lokal (shanghai, chainId 31337)",0x1c6892627ee6448968ed10ca848e2e339cedcb26411cf0adcb65b80278431653,1,1,403823,403823,1875000000,757168125000000,0.000757168125,gasLimit = estimasi ethers; fee = gasUsed x effectiveGasPrice
+"HelloWorld setMessage(""Studio POLNES"") oleh A","Hardhat lokal (shanghai, chainId 31337)",0x09ac76178425d9c3f85c796932d22ac95c65b7868ed8ca2541f7dc22c8e74c4f,2,1,27687,27687,1768569543,48966384937041,0.000048966384937041,gasLimit = estimasi ethers; fee = gasUsed x effectiveGasPrice
+"HelloWorld setMessage(""Unit B"") oleh B","Hardhat lokal (shanghai, chainId 31337)",0xa6e92e5f5a7b56657c92628bd0155a54b67d8f0cbf366e32960e6b986f4c6f71,3,1,27603,27603,1672675679,46170866767437,0.000046170866767437,gasLimit = estimasi ethers; fee = gasUsed x effectiveGasPrice
+deploy SimpleStorage #1,"Hardhat lokal (shanghai, chainId 31337)",0x0f9487abe9784025a224e601aa7795f2ef695fed1d8200ea6453d64d032d6ae0,4,1,117683,117683,1588745952,186968389869216,0.000186968389869216,gasLimit = estimasi ethers; fee = gasUsed x effectiveGasPrice
+SimpleStorage set(42) oleh A,"Hardhat lokal (shanghai, chainId 31337)",0x8ed9bd91f562ec0ef815812534b6524967f0ce76528a1db7dd893bab764ab957,5,1,43696,43696,1515730087,66231341881552,0.000066231341881552,gasLimit = estimasi ethers; fee = gasUsed x effectiveGasPrice
+SimpleStorage set(100) oleh A,"Hardhat lokal (shanghai, chainId 31337)",0x63229927f3a46016ea13a05f6a20d91b300bfd4cc245e069c561ec167ccfece0,6,1,26596,26596,1451451621,38602807312116,0.000038602807312116,gasLimit = estimasi ethers; fee = gasUsed x effectiveGasPrice
+SimpleStorage set(7) oleh B,"Hardhat lokal (shanghai, chainId 31337)",0x39017ed475ef9016b4929f98aedc5cac96ed4cc52f0e3556aba974d98bc49e1e,7,1,26596,26596,1395120226,37104617530696,0.000037104617530696,gasLimit = estimasi ethers; fee = gasUsed x effectiveGasPrice
+deploy SimpleStorage #2,"Hardhat lokal (shanghai, chainId 31337)",0xcc304d37476513530e0e5fc28914f2160e52c86ddffeb4d2f82f998472c2a9cc,8,1,117683,117683,1345817770,158379872626910,0.00015837987262691,gasLimit = estimasi ethers; fee = gasUsed x effectiveGasPrice
+SimpleStorage set(101) gasLimit=22000 (out of gas),"Hardhat lokal (shanghai, chainId 31337)",0xebf95ae9ed92bdd01d7ae9414f785022ae20c5131014eecabd3f2d21d3b1eaf8,9,0,22000,22000,1302929690,28664453180000,0.00002866445318,"Dengan gasLimit manual 22000 (out of gas); storage dibatalkan, nonce terpakai"
+deploy HelloWorldNIM,"Hardhat lokal (shanghai, chainId 31337)",0x3a1fcf67bcd1c23f7dd58070ec5c2a41e02ebaae01ca3158481a046ef8eb9f99,10,1,448524,448524,1265119016,567436241532384,0.000567436241532384,gasLimit = estimasi ethers; fee = gasUsed x effectiveGasPrice
+deploy HelloWorld,Sepolia (11155111),,,,,,,,,ISI dari receipt/explorer Sepolia
+deploy SimpleStorage,Sepolia (11155111),,,,,,,,,ISI dari receipt/explorer Sepolia
+set(42) SimpleStorage,Sepolia (11155111),,,,,,,,,ISI dari receipt/explorer Sepolia
+setMessage HelloWorld,Sepolia (11155111),,,,,,,,,ISI dari receipt/explorer Sepolia

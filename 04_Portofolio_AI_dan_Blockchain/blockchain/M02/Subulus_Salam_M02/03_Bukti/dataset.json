@@ -1,0 +1,6 @@
+[
+  { "id": "TX01", "creator": "Studio-A", "assetDigest": "video-01-demo", "license": "display" },
+  { "id": "TX02", "creator": "Studio-B", "assetDigest": "gambar-02-demo", "license": "education" },
+  { "id": "TX03", "creator": "Studio-C", "assetDigest": "audio-03-demo", "license": "display" },
+  { "id": "TX04", "creator": "Studio-D", "assetDigest": "animasi-04-demo", "license": "education" }
+]

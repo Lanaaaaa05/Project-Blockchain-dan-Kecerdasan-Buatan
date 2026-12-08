@@ -5,11 +5,11 @@
   "transactionHash": "0x4bf8d2c4852f23bfddea969bbc10c06db3a3a3fca82c01ae4bb33e43aeaa92e3",
   "gasUsed": "1885952",
   "blockNumber": 1,
-  "deployedAt": "2026-11-22T09:35:37.004Z",
+  "deployedAt": "2026-12-07T06:30:35.674Z",
   "roles": {
     "admin": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
     "publisher": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
-    "curator": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266"
+    "curator": "0x617F98d840d784A5De130925a1Fce98996C3F15d"
   },
   "abi": [
     {

@@ -1,0 +1,22 @@
+HASIL EKSTRAKSI PALET WARNA K-MEANS (k=5)
+
+poster_game | Matriks piksel: (268800, 3)
+1. #242545 | RGB=[36, 37, 69] | Proporsi=42.00%
+2. #0B151E | RGB=[11, 21, 30] | Proporsi=28.20%
+3. #603042 | RGB=[96, 48, 66] | Proporsi=20.52%
+4. #FBBD71 | RGB=[251, 189, 113] | Proporsi=7.88%
+5. #F8EEDE | RGB=[248, 238, 222] | Proporsi=1.40%
+
+pemandangan_alam | Matriks piksel: (268800, 3)
+1. #76AECA | RGB=[118, 174, 202] | Proporsi=34.32%
+2. #2F734F | RGB=[47, 115, 79] | Proporsi=28.88%
+3. #4C6D75 | RGB=[76, 109, 117] | Proporsi=22.48%
+4. #3D96B4 | RGB=[61, 150, 180] | Proporsi=8.31%
+5. #E1DEC0 | RGB=[225, 222, 192] | Proporsi=6.01%
+
+ui_application | Matriks piksel: (268800, 3)
+1. #FFFFFF | RGB=[255, 255, 255] | Proporsi=52.25%
+2. #EEF1F8 | RGB=[238, 241, 248] | Proporsi=22.55%
+3. #1F2A44 | RGB=[31, 42, 68] | Proporsi=21.33%
+4. #4F74B3 | RGB=[79, 116, 179] | Proporsi=3.09%
+5. #AEACAA | RGB=[174, 172, 170] | Proporsi=0.78%

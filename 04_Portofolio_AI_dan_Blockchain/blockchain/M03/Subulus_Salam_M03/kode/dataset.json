@@ -1,0 +1,4 @@
+[
+  { "id": "TX01", "from": "A", "to": "B", "amount": 70, "nonce": 0, "memo": "KARYA01" },
+  { "id": "TX02", "from": "A", "to": "C", "amount": 70, "nonce": 0, "memo": "KARYA02" }
+]

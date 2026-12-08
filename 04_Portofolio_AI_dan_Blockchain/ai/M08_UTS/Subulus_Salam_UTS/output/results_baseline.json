@@ -1,0 +1,198 @@
+{
+  "best_k": 5,
+  "val": {
+    "1": 0.6044444444444445,
+    "3": 0.6186274509803922,
+    "5": 0.6468686868686868,
+    "7": 0.5896881496881498
+  },
+  "test_acc": 0.7045454545454546,
+  "test_macro_f1": 0.6969696969696969,
+  "cm_test": [
+    [
+      12,
+      3,
+      0
+    ],
+    [
+      2,
+      12,
+      1
+    ],
+    [
+      4,
+      3,
+      7
+    ]
+  ],
+  "cm_val": [
+    [
+      11,
+      1,
+      3
+    ],
+    [
+      1,
+      12,
+      2
+    ],
+    [
+      3,
+      5,
+      6
+    ]
+  ],
+  "report": {
+    "lingkaran": {
+      "precision": 0.6666666666666666,
+      "recall": 0.8,
+      "f1-score": 0.7272727272727273,
+      "support": 15.0
+    },
+    "segitiga": {
+      "precision": 0.6666666666666666,
+      "recall": 0.8,
+      "f1-score": 0.7272727272727273,
+      "support": 15.0
+    },
+    "persegi": {
+      "precision": 0.875,
+      "recall": 0.5,
+      "f1-score": 0.6363636363636364,
+      "support": 14.0
+    },
+    "accuracy": 0.7045454545454546,
+    "macro avg": {
+      "precision": 0.736111111111111,
+      "recall": 0.7000000000000001,
+      "f1-score": 0.6969696969696969,
+      "support": 44.0
+    },
+    "weighted avg": {
+      "precision": 0.7329545454545454,
+      "recall": 0.7045454545454546,
+      "f1-score": 0.6983471074380165,
+      "support": 44.0
+    }
+  },
+  "reload_pred_same": true,
+  "reload_proba_same": true,
+  "model_predict_ms": 1.5022736350000798,
+  "fail": {
+    "putih_kosong": "ditolak: Foreground kosong: asumsi segmentasi dilanggar",
+    "dua_bentuk": "prediksi 'segitiga' (seharusnya di luar cakupan)",
+    "latar_gelap": "foreground penuh, prediksi persegi",
+    "latar_bertekstur": "prediksi persegi"
+  },
+  "errors": [
+    {
+      "image_id": "test_0_004",
+      "aktual": "lingkaran",
+      "prediksi": "segitiga"
+    },
+    {
+      "image_id": "test_0_008",
+      "aktual": "lingkaran",
+      "prediksi": "segitiga"
+    },
+    {
+      "image_id": "test_0_012",
+      "aktual": "lingkaran",
+      "prediksi": "segitiga"
+    },
+    {
+      "image_id": "test_1_000",
+      "aktual": "segitiga",
+      "prediksi": "lingkaran"
+    },
+    {
+      "image_id": "test_1_003",
+      "aktual": "segitiga",
+      "prediksi": "persegi"
+    },
+    {
+      "image_id": "test_1_008",
+      "aktual": "segitiga",
+      "prediksi": "lingkaran"
+    },
+    {
+      "image_id": "test_2_000",
+      "aktual": "persegi",
+      "prediksi": "lingkaran"
+    },
+    {
+      "image_id": "test_2_005",
+      "aktual": "persegi",
+      "prediksi": "segitiga"
+    },
+    {
+      "image_id": "test_2_006",
+      "aktual": "persegi",
+      "prediksi": "segitiga"
+    },
+    {
+      "image_id": "test_2_007",
+      "aktual": "persegi",
+      "prediksi": "lingkaran"
+    },
+    {
+      "image_id": "test_2_009",
+      "aktual": "persegi",
+      "prediksi": "lingkaran"
+    },
+    {
+      "image_id": "test_2_012",
+      "aktual": "persegi",
+      "prediksi": "segitiga"
+    },
+    {
+      "image_id": "test_2_013",
+      "aktual": "persegi",
+      "prediksi": "lingkaran"
+    }
+  ],
+  "n": {
+    "train": 116,
+    "val": 44,
+    "test": 44
+  },
+  "rejected": [
+    {
+      "image_id": "test_2_004",
+      "split": "test",
+      "label": "persegi",
+      "alasan": "Foreground kosong: asumsi segmentasi dilanggar"
+    },
+    {
+      "image_id": "train_2_002",
+      "split": "train",
+      "label": "persegi",
+      "alasan": "Foreground kosong: asumsi segmentasi dilanggar"
+    },
+    {
+      "image_id": "train_2_022",
+      "split": "train",
+      "label": "persegi",
+      "alasan": "Foreground kosong: asumsi segmentasi dilanggar"
+    },
+    {
+      "image_id": "train_2_029",
+      "split": "train",
+      "label": "persegi",
+      "alasan": "Foreground kosong: asumsi segmentasi dilanggar"
+    },
+    {
+      "image_id": "train_2_039",
+      "split": "train",
+      "label": "persegi",
+      "alasan": "Foreground kosong: asumsi segmentasi dilanggar"
+    },
+    {
+      "image_id": "val_2_013",
+      "split": "val",
+      "label": "persegi",
+      "alasan": "Foreground kosong: asumsi segmentasi dilanggar"
+    }
+  ],
+  "val_acc": 0.6590909090909091
+}

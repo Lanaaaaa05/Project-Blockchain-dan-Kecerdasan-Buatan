@@ -1,0 +1,67 @@
+{
+  "evaluated_at": "2026-12-07T00:24:27+08:00",
+  "model_version": "v1.0.0-mobilenetv2",
+  "note": "Inferensi aktual pada 5 contoh foto nyata (3 target kelas: 2 anggrek_hitam, 1 ulin; 2 di luar kelas: rafflesia, bunga kuning). Model dilatih pada dummy_test sehingga seluruh foto berada di bawah ambang keyakinan dan dikembalikan sebagai tidak yakin / di luar kelas.",
+  "samples": [
+    {
+      "file": "02_Data_dan_Aset/contoh_input_uji/anggrek_hitam_1.jpg",
+      "expected_label": "anggrek_hitam",
+      "predicted_label": "tidak yakin / di luar kelas",
+      "confidence": 0.3967,
+      "inference_ms": 253.51,
+      "top3": {
+        "kantong_semar": 0.3967,
+        "anggrek_hitam": 0.3618,
+        "ulin": 0.2415
+      }
+    },
+    {
+      "file": "02_Data_dan_Aset/contoh_input_uji/anggrek_hitam_2.jpg",
+      "expected_label": "anggrek_hitam",
+      "predicted_label": "tidak yakin / di luar kelas",
+      "confidence": 0.3999,
+      "inference_ms": 110.42,
+      "top3": {
+        "kantong_semar": 0.3999,
+        "anggrek_hitam": 0.3057,
+        "ulin": 0.2945
+      }
+    },
+    {
+      "file": "02_Data_dan_Aset/contoh_input_uji/ulin_1.jpg",
+      "expected_label": "ulin",
+      "predicted_label": "tidak yakin / di luar kelas",
+      "confidence": 0.4265,
+      "inference_ms": 102.28,
+      "top3": {
+        "ulin": 0.4265,
+        "anggrek_hitam": 0.2896,
+        "kantong_semar": 0.2839
+      }
+    },
+    {
+      "file": "02_Data_dan_Aset/contoh_input_uji/ood_rafflesia.jpg",
+      "expected_label": "di_luar_kelas",
+      "predicted_label": "tidak yakin / di luar kelas",
+      "confidence": 0.3869,
+      "inference_ms": 90.88,
+      "top3": {
+        "ulin": 0.3869,
+        "kantong_semar": 0.3606,
+        "anggrek_hitam": 0.2525
+      }
+    },
+    {
+      "file": "02_Data_dan_Aset/contoh_input_uji/ood_bunga_kuning.jpg",
+      "expected_label": "di_luar_kelas",
+      "predicted_label": "tidak yakin / di luar kelas",
+      "confidence": 0.3420,
+      "inference_ms": 86.02,
+      "top3": {
+        "kantong_semar": 0.3420,
+        "anggrek_hitam": 0.3304,
+        "ulin": 0.3276
+      }
+    }
+  ]
+}

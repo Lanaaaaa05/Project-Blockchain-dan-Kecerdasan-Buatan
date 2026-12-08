@@ -32,6 +32,19 @@ const KONSERVA_ABI = [
   "event CardCreated(uint256 indexed cardId, uint256 maxSupply, string tokenURI, uint256 version, uint256 previousCardId, address indexed publisher)",
   "event CardApproved(uint256 indexed cardId, address indexed curator)",
   "event CardMinted(address indexed to, uint256 indexed cardId, uint256 amount, uint256 totalIssued, address indexed publisher)",
+
+  // Custom Errors (untuk decoding revert yang ramah di frontend)
+  "error CardAlreadyExists(uint256 cardId)",
+  "error CardNotFound(uint256 cardId)",
+  "error InvalidMaxSupply()",
+  "error InvalidPreviousCard(uint256 previousCardId)",
+  "error CardNotApproved(uint256 cardId)",
+  "error CardAlreadyApproved(uint256 cardId)",
+  "error InvalidRecipient()",
+  "error InvalidAmount()",
+  "error ExceedsMaxSupply(uint256 requested, uint256 available)",
+  "error URIBoundAfterApproval(uint256 cardId)",
+  "error AccessControlUnauthorizedAccount(address account, bytes32 neededRole)",
 ];
 
 export function useContract(signer, chainId) {
@@ -144,6 +157,19 @@ export function useContract(signer, chainId) {
     return bal.toString();
   }
 
+  // Decode custom error ABI dari data revert (ethers v6)
+  function parseError(err) {
+    if (contract && err?.data) {
+      try {
+        const decoded = contract.interface.parseError(err.data);
+        if (decoded?.name) return decoded.name;
+      } catch {
+        // Abaikan jika data bukan custom error kontrak ini
+      }
+    }
+    return err?.revert?.name || "";
+  }
+
   return {
     contract,
     contractAddress,
@@ -154,5 +180,6 @@ export function useContract(signer, chainId) {
     mintCard,
     getCard,
     getBalance,
+    parseError,
   };
 }

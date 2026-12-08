@@ -1,0 +1,4 @@
+image_id,split,label,alasan
+test_2_004,test,persegi,Foreground kosong: asumsi segmentasi dilanggar
+train_2_022,train,persegi,Foreground kosong: asumsi segmentasi dilanggar
+val_2_013,val,persegi,Foreground kosong: asumsi segmentasi dilanggar

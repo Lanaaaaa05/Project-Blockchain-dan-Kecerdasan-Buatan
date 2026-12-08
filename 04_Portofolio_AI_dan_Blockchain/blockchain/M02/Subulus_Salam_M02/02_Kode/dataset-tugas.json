@@ -1,0 +1,10 @@
+[
+  { "id": "MM01", "creator": "Studio-Mahakam", "assetDigest": "video-mahakam-01-demo", "license": "display" },
+  { "id": "MM02", "creator": "Studio-Kayan", "assetDigest": "c389e136f63be1039e39a036a224c50e2b4ee4956ec60df9177bbdc5f8b71a5d", "license": "education" },
+  { "id": "MM03", "creator": "Studio-Karang", "assetDigest": "audio-karang-03-demo", "license": "display" },
+  { "id": "MM04", "creator": "Studio-Tenggarong", "assetDigest": "animasi-04-demo", "license": "education" },
+  { "id": "MM05", "creator": "Studio-Balikpapan", "assetDigest": "5178c480b8eba283c377675d39749599e5a19c77a9c2019599121c7daa94e8dc", "license": "display" },
+  { "id": "MM06", "creator": "Studio-Bontang", "assetDigest": "gambar-06-demo", "license": "education" },
+  { "id": "MM07", "creator": "Studio-Wahau", "assetDigest": "ce27747c78cb78f2502b52dbc1fae3967ace8c8a20265fe92c92058a3ab1afe4", "license": "display" },
+  { "id": "MM08", "creator": "Studio-Sangatta", "assetDigest": "video-08-demo", "license": "education" }
+]

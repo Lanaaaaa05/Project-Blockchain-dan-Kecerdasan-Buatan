@@ -1,0 +1,271 @@
+=== BUKTI EKSEKUSI MINGGU 2 ===
+Nama: Subulus Salam | NIM: 246651014 | Kelas: TIM 5A
+Tanggal: 2026-11-25 23:01:44
+
+--- demo.js ---
+{
+  "lingkungan": {
+    "node": "v24.21.0",
+    "platform": "win32-x64",
+    "backend": "ethers 6.17.0"
+  },
+  "hash": {
+    "sha256_POLNES": "738cd9d5c86744a38720dde136b091f67909015e8a6c8bcaf3b146e87157bffa",
+    "sha256_Polnes": "9b7c0f3e00d582c30e68503cb6d1cbd9793bdf16b23b2be8ece2fa918a29d1c0",
+    "changedBits": 124,
+    "dari": 256,
+    "keccak256_POLNES": "725406638e78428521d6b4c020ee618e7e8bd0408148111cb80e7848dfd3eeba",
+    "sha3_256_POLNES": "a62b4573c96eef4af2fd7e7acec8a839789f6b2fa30c13b3adf85ba561d14528",
+    "spasiAkhir": {
+      "sha256": "1bde73986297c8336420290e095bac007507f7ef09aa1a3f42d58ea2d1a365b0",
+      "changedBits": 126
+    },
+    "newline": {
+      "sha256": "eb4b984a54476c1769bb1736143fced58a5a4a306b9e1975e32bb0575399d865",
+      "changedBits": 138
+    }
+  },
+  "serialisasi": {
+    "canonicalTX01": "[1,\"TX01\",\"Studio-A\",\"video-01-demo\",\"display\"]",
+    "urutanKeyDiubah_canonicalSama": true,
+    "fieldTambahanDitolak": true,
+    "leafAsli": "b1dc4e3ef8b4e4fdc9b46f8028e84100979d7abad27470602b60bfc62fd935b7",
+    "leafCreatorDiubah": "bfb4e030994c96ea20b91246acc4c9382c74193fe27ccb86d0175c2c19c6ff50",
+    "leafBerubah": true
+  },
+  "tree": {
+    "panjangTingkat": [
+      4,
+      2,
+      1
+    ],
+    "daun": [
+      "b1dc4e3ef8b4e4fdc9b46f8028e84100979d7abad27470602b60bfc62fd935b7",
+      "53b829d36d12845ef787215fd0a553eca66cd87fc461c371ac09fedfb3028bfb",
+      "fe15147f41ea8107185e481e070a685426d0f0e53c65800edf6d64f3acdff19e",
+      "ae018568535e7d0f1ec5bc89d705e503aa17b0bc27b784f42e06c96b74343181"
+    ],
+    "P01": "3b55363cd56a53bcbddc041390ce94f2dc5dcd5fcfe3dd025c6c73e5c5cd2ba9",
+    "P23": "2eb1c5efc16027f611dbf98899afcc160337a99707e757b67ae45ee64629ba86",
+    "root": "ef468a6d165e03efc2af00550ed3b70d04e58d3bc5f3b615b284bcbd8c748c5e",
+    "rootSamaDenganReferensi": true
+  },
+  "treeLisensiTX02Diubah": {
+    "L0_berubah": false,
+    "L1_berubah": true,
+    "L2_berubah": false,
+    "L3_berubah": false,
+    "P01_berubah": true,
+    "P23_berubah": false,
+    "root_berubah": true,
+    "rootBaru": "935fd84f7f923aa7d34623af8a925acbd384758894a5155c697c87d1d2b968e8",
+    "datasetDikembalikan_rootSamaLagi": true
+  },
+  "proofTX03": {
+    "indeks": 2,
+    "proof": [
+      {
+        "side": "right",
+        "hash": "ae018568535e7d0f1ec5bc89d705e503aa17b0bc27b784f42e06c96b74343181"
+      },
+      {
+        "side": "left",
+        "hash": "3b55363cd56a53bcbddc041390ce94f2dc5dcd5fcfe3dd025c6c73e5c5cd2ba9"
+      }
+    ],
+    "positif": true,
+    "recordLisensiDiubah": false,
+    "arahSiblingPertamaDiubah": false,
+    "rootNol": false,
+    "pembandingSalah_rootDariTreeTermanipulasi": true
+  },
+  "batas": {
+    "tigaDaun": {
+      "panjangTingkat": [
+        3,
+        2,
+        1
+      ],
+      "root": "b6183ef4a2a7613e087448277b84f58c93396a4166e41464684603cd55a71834",
+      "samaDenganEmpatDaun_daunKeempatDuplikat": true,
+      "proofTX03": [
+        {
+          "side": "right",
+          "hash": "fe15147f41ea8107185e481e070a
+
+--- crypto-lab.test.js (16 tests) ---
+✔ 01 SHA-256("abc") sesuai known-answer test NIST (0.8997ms)
+✔ 02 Keccak-256 string kosong sesuai known-answer test (0.8365ms)
+✔ 03 SHA3-256 berbeda dari Keccak-256 untuk input yang sama (0.4667ms)
+✔ 04 avalanche POLNES vs Polnes: digest sesuai dan 124 dari 256 bit berbeda (0.2769ms)
+✔ 05 canonical record pertama dan tidak bergantung urutan key objek (0.3663ms)
+✔ 06 schema menolak field tambahan, field hilang, dan nilai bukan string (0.6843ms)
+✔ 07 mengubah nilai creator mengubah hash daun (0.7958ms)
+✔ 08 buildTree: tingkat [4,2,1] dan root sama dengan referensi (0.5999ms)
+✔ 09 dataset kosong ditolak (0.1321ms)
+✔ 10 proof TX03: right L3 lalu left P01, dan verifikasi positif (0.4294ms)
+✔ 11 kasus negatif: record diubah, arah salah, root nol (root tepercaya dijaga) (0.2676ms)
+✔ 12 validasi format proof dan root (TypeError) (0.2393ms)
+✔ 13 tiga daun (duplicate-odd) dan satu daun (proof kosong) (0.2228ms)
+✔ 14 signature: valid true, pesan diubah false, alamat lain false (53.8586ms)
+✔ 15 [baru] dataset 8 record: digest berkas nyata cocok, proof 3 record, 4 kasus negatif (2.8903ms)
+✔ 16 [baru] lima record dan satu record: kebijakan ganjil, ambiguitas count, batas proof (0.4383ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 397.0819
+
+--- eksperimen-hash.js ---
+{
+  "sha256_vs_algoritma": {
+    "teks": "POLNES",
+    "sha256": "738cd9d5c86744a38720dde136b091f67909015e8a6c8bcaf3b146e87157bffa",
+    "keccak256": "725406638e78428521d6b4c020ee618e7e8bd0408148111cb80e7848dfd3eeba",
+    "sha3_256": "a62b4573c96eef4af2fd7e7acec8a839789f6b2fa30c13b3adf85ba561d14528",
+    "keccakSamaDenganSha3": false
+  },
+  "knownAnswer": {
+    "SHA-256(\"abc\")": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+    "SHA-256(\"abc\") benar": true,
+    "Keccak-256(\"\")": "c5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470",
+    "Keccak-256(\"\") benar": true,
+    "SHA3-256(\"\")": "a7ffc6f8bf1ed76651c14756a061d662f580ff4de43b49fa82d80a4b80f8434a",
+    "SHA3-256(\"\") benar": true
+  },
+  "pasangan": [
+    {
+      "label": "Kapitalisasi",
+      "a": "\"POLNES\"",
+      "b": "\"Polnes\"",
+      "byteA": "504f4c4e4553",
+      "byteB": "506f6c6e6573",
+      "sha256A": "738cd9d5c86744a38720dde136b091f67909015e8a6c8bcaf3b146e87157bffa",
+      "sha256B": "9b7c0f3e00d582c30e68503cb6d1cbd9793bdf16b23b2be8ece2fa918a29d1c0",
+      "changedBits": 124,
+      "changedBitsPct": 48.4
+    },
+    {
+      "label": "Spasi di akhir",
+      "a": "\"POLNES\"",
+      "b": "\"POLNES \"",
+      "byteA": "504f4c4e4553",
+      "byteB": "504f4c4e455320",
+      "sha256A": "738cd9d5c86744a38720dde136b091f67909015e8a6c8bcaf3b146e87157bffa",
+      "sha256B": "1bde73986297c8336420290e095bac007507f7ef09aa1a3f42d58ea2d1a365b0",
+      "changedBits": 126,
+      "changedBitsPct": 49.2
+    },
+    {
+      "label": "Newline di akhir (LF)",
+      "a": "\"POLNES\"",
+      "b": "\"POLNES\\n\"",
+      "byteA": "504f4c4e4553",
+      "byteB": "504f4c4e45530a",
+      "sha256A": "738cd9d5c86744a38720dde136b091f67909015e8a6c8bcaf3b146e87157bffa",
+      "sha256B": "eb4b984a54476c1769bb1736143fced58a5a4a306b9e1975e32bb0575399d865",
+      "changedBits": 138,
+      "changedBitsPct": 53.9
+    },
+    {
+      "label": "Newline Windows (CRLF) vs LF",
+      "a": "\"POLNES\\n\"
+
+--- validasi-eth-lite.js ---
+OK   Keccak-256("")
+OK   Keccak-256("abc")
+OK   Keccak-256("testing")
+OK   Alamat kunci privat 1
+OK   Alamat akun Hardhat #0
+OK   Alamat contoh dokumentasi Ethers
+OK   hashMessage("Hello World") EIP-191
+OK   sign -> verifyMessage memulihkan alamat
+OK   pesan diubah -> alamat pulihan berbeda
+OK   tanda tangan deterministik (RFC 6979)
+SEMUA VEKTOR LULUS
+
+--- tugas-mandiri.js ---
+{
+  "lingkungan": {
+    "node": "v24.21.0",
+    "backend": "ethers 6.17.0"
+  },
+  "dataset": {
+    "jumlahRecord": 8,
+    "idUnik": true,
+    "semuaLolosSchema": true,
+    "digestBerkasNyata": [
+      {
+        "id": "MM02",
+        "berkas": "aset-latihan/catatan-karya-02.txt",
+        "ukuranByte": 168,
+        "sha256Berkas": "c389e136f63be1039e39a036a224c50e2b4ee4956ec60df9177bbdc5f8b71a5d",
+        "assetDigestCocok": true
+      },
+      {
+        "id": "MM05",
+        "berkas": "aset-latihan/poster-05.png",
+        "ukuranByte": 5776,
+        "sha256Berkas": "5178c480b8eba283c377675d39749599e5a19c77a9c2019599121c7daa94e8dc",
+        "assetDigestCocok": true
+      },
+      {
+        "id": "MM07",
+        "berkas": "aset-latihan/catatan-karya-07.txt",
+        "ukuranByte": 167,
+        "sha256Berkas": "ce27747c78cb78f2502b52dbc1fae3967ace8c8a20265fe92c92058a3ab1afe4",
+        "assetDigestCocok": true
+      }
+    ],
+    "placeholder": [
+      "MM01",
+      "MM03",
+      "MM04",
+      "MM06",
+      "MM08"
+    ]
+  },
+  "tree": {
+    "panjangTingkat": [
+      8,
+      4,
+      2,
+      1
+    ],
+    "root": "1817e893f5e847b2d55d722a4dc9e077978c0698b363e6ef0b659c9cae6f661a"
+  },
+  "proof": [
+    {
+      "id": "MM02",
+      "indeks": 1,
+      "jumlahSibling": 3,
+      "proof": [
+        {
+          "side": "left",
+          "hash": "72ada5c213f3f763ed7ddebbfbdf20678d7440f591a0746859322a0913fbe1b0"
+        },
+        {
+          "side": "right",
+          "hash": "7950d6d55af9753be3b5002b894509342458bf6162a01477c71c2890f7a42e15"
+        },
+        {
+          "side": "right",
+          "hash": "8a3a24853a31d097f1b2a59c6446467ffd557613e709bc858037601744da8a87"
+        }
+      ],
+      "positif": true,
+      "recordBerubah_license": false,
+      "recordBerubah_assetDigest": false,
+      "arahSalah": false,
+      "rootSalah": false,
+      "recordLainDenganProofIni": false
+    },
+    {
+      "id": "MM05",
+      "indeks": 4,
+      "jumlahSibling": 3,
+      "proof": [
+       

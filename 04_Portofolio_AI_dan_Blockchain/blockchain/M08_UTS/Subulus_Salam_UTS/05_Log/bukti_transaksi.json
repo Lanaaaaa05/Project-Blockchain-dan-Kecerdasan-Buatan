@@ -1,0 +1,520 @@
+{
+  "meta": {
+    "environment": "ganache local EVM",
+    "hardfork": "shanghai",
+    "chainId": 1337,
+    "solc": "0.8.24",
+    "optimizer": {
+      "enabled": true,
+      "runs": 200
+    },
+    "openzeppelin": "5.0.2"
+  },
+  "accounts": {
+    "A": "0x90F8bf6A479f320ead074411a4B0e7944Ea8c9C1",
+    "B": "0xFFcf8FDEE72ac11b5c542428B35EEF5769C409f0",
+    "C": "0x22d491Bde2303f2f43325b2108D26f1eAbA1e32b"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "description": "Deployment",
+      "sender": "A (0x90F8bf6A479f320ead074411a4B0e7944Ea8c9C1)",
+      "function": "constructor",
+      "parameters": [
+        "0x90F8bf6A479f320ead074411a4B0e7944Ea8c9C1"
+      ],
+      "contractAddress": "0xe78A0F7E598Cc8b0Bb87894B0F60dD2a88d6a8Ab",
+      "txHash": "0x08718bc186ae123e7a4b8e3c6919ff359d35c8af670754b977dc717f06b29149",
+      "blockNumber": 1,
+      "status": 1,
+      "gasUsed": "673811",
+      "stateAfter": {
+        "A": "1000000000000000000000",
+        "B": "0",
+        "C": "0",
+        "totalSupply": "1000000000000000000000",
+        "allowanceB_A": "0",
+        "block": 1
+      }
+    },
+    {
+      "step": 2,
+      "description": "mintCredit 100 SDC ke B",
+      "sender": "A (0x90F8bf6A479f320ead074411a4B0e7944Ea8c9C1)",
+      "function": "mintCredit",
+      "parameters": [
+        "0xFFcf8FDEE72ac11b5c542428B35EEF5769C409f0",
+        "100000000000000000000"
+      ],
+      "txHash": "0xcd6c4696c083da57f5250ef7aed08b27f35c7fe299cc79209db682184423ecb9",
+      "blockNumber": 2,
+      "status": 1,
+      "gasUsed": "53559",
+      "effectiveGasPrice": "975212416",
+      "events": [
+        {
+          "name": "Transfer",
+          "args": [
+            "0x0000000000000000000000000000000000000000",
+            "0xFFcf8FDEE72ac11b5c542428B35EEF5769C409f0",
+            "100000000000000000000"
+          ]
+        }
+      ],
+      "stateAfter": {
+        "A": "1000000000000000000000",
+        "B": "100000000000000000000",
+        "C": "0",
+        "totalSupply": "1100000000000000000000",
+        "allowanceB_A": "0",
+        "block": 2
+      }
+    },
+    {
+      "step": 3,
+      "description": "transfer 25 SDC B->C",
+      "sender": "B (0xFFcf8FDEE72ac11b5c542428B35EEF5769C409f0)",
+      "function": "transfer",
+      "parameters": [
+        "0x22d491Bde2303f2f43325b2108D26f1eAbA1e32b",
+        "25000000000000000000"
+      ],
+      "txHash": "0x483c2ad6840de4a128c1c09b4f478e860f7161450f8a008f6fcfb1ad365e5045",
+      "blockNumber": 3,
+      "status": 1,
+      "gasUsed": "51604",
+      "effectiveGasPrice": "853746126",
+      "events": [
+        {
+          "name": "Transfer",
+          "args": [
+            "0xFFcf8FDEE72ac11b5c542428B35EEF5769C409f0",
+            "0x22d491Bde2303f2f43325b2108D26f1eAbA1e32b",
+            "25000000000000000000"
+          ]
+        }
+      ],
+      "stateAfter": {
+        "A": "1000000000000000000000",
+        "B": "75000000000000000000",
+        "C": "25000000000000000000",
+        "totalSupply": "1100000000000000000000",
+        "allowanceB_A": "0",
+        "block": 3
+      }
+    },
+    {
+      "step": 4,
+      "description": "approve A 40 SDC oleh B",
+      "sender": "B (0xFFcf8FDEE72ac11b5c542428B35EEF5769C409f0)",
+      "function": "approve",
+      "parameters": [
+        "0x90F8bf6A479f320ead074411a4B0e7944Ea8c9C1",
+        "40000000000000000000"
+      ],
+      "txHash": "0x2fd5f7fd21ced161174334499c9b6ec3c1dc3dc429d3a4833f8ee2e409fad66b",
+      "blockNumber": 4,
+      "status": 1,
+      "gasUsed": "46379",
+      "effectiveGasPrice": "747395001",
+      "events": [
+        {
+          "name": "Approval",
+          "args": [
+            "0xFFcf8FDEE72ac11b5c542428B35EEF5769C409f0",
+            "0x90F8bf6A479f320ead074411a4B0e7944Ea8c9C1",
+            "40000000000000000000"
+          ]
+        }
+      ],
+      "stateAfter": {
+        "A": "1000000000000000000000",
+        "B": "75000000000000000000",
+        "C": "25000000000000000000",
+        "totalSupply": "1100000000000000000000",
+        "allowanceB_A": "40000000000000000000",
+        "block": 4
+      }
+    },
+    {
+      "step": 5,
+      "description": "transferFrom B->C 15 SDC oleh A",
+      "sender": "A (0x90F8bf6A479f320ead074411a4B0e7944Ea8c9C1)",
+      "function": "transferFrom",
+      "parameters": [
+        "0xFFcf8FDEE72ac11b5c542428B35EEF5769C409f0",
+        "0x22d491Bde2303f2f43325b2108D26f1eAbA1e32b",
+        "15000000000000000000"
+      ],
+      "txHash": "0x31895c73231bfb8b707bb2fc2bc487cc3173d55dcc195ff9736bbee4ac2545ff",
+      "blockNumber": 5,
+      "status": 1,
+      "gasUsed": "40573",
+      "effectiveGasPrice": "654259488",
+      "events": [
+        {
+          "name": "Transfer",
+          "args": [
+            "0xFFcf8FDEE72ac11b5c542428B35EEF5769C409f0",
+            "0x22d491Bde2303f2f43325b2108D26f1eAbA1e32b",
+            "15000000000000000000"
+          ]
+        }
+      ],
+      "stateAfter": {
+        "A": "1000000000000000000000",
+        "B": "60000000000000000000",
+        "C": "40000000000000000000",
+        "totalSupply": "1100000000000000000000",
+        "allowanceB_A": "25000000000000000000",
+        "block": 5
+      }
+    },
+    {
+      "step": 6,
+      "description": "approve(A, 0) oleh B (pencabutan izin)",
+      "sender": "B (0xFFcf8FDEE72ac11b5c542428B35EEF5769C409f0)",
+      "function": "approve",
+      "parameters": [
+        "0x90F8bf6A479f320ead074411a4B0e7944Ea8c9C1",
+        "0"
+      ],
+      "txHash": "0x0c871783fb40ac67097a8bdb38d71059baa16f4554cddb4958fab12d65af0382",
+      "blockNumber": 6,
+      "status": 1,
+      "gasUsed": "24395",
+      "effectiveGasPrice": "572698263",
+      "events": [
+        {
+          "name": "Approval",
+          "args": [
+            "0xFFcf8FDEE72ac11b5c542428B35EEF5769C409f0",
+            "0x90F8bf6A479f320ead074411a4B0e7944Ea8c9C1",
+            "0"
+          ]
+        }
+      ],
+      "stateAfter": {
+        "A": "1000000000000000000000",
+        "B": "60000000000000000000",
+        "C": "40000000000000000000",
+        "totalSupply": "1100000000000000000000",
+        "allowanceB_A": "0",
+        "block": 6
+      }
+    }
+  ],
+  "negatives": [
+    {
+      "case": 1,
+      "description": "B mencoba mintCredit 1 SDC tanpa hak administrator",
+      "sender": "B (0xFFcf8FDEE72ac11b5c542428B35EEF5769C409f0)",
+      "function": "mintCredit",
+      "parameters": [
+        "0xFFcf8FDEE72ac11b5c542428B35EEF5769C409f0",
+        "1000000000000000000"
+      ],
+      "rejectedBeforeMined": true,
+      "error": "OwnableUnauthorizedAccount",
+      "errorArgs": [
+        "0xFFcf8FDEE72ac11b5c542428B35EEF5769C409f0"
+      ],
+      "stateBefore": {
+        "A": "1000000000000000000000",
+        "B": "60000000000000000000",
+        "C": "40000000000000000000",
+        "totalSupply": "1100000000000000000000",
+        "allowanceB_A": "25000000000000000000",
+        "block": 5
+      },
+      "stateAfter": {
+        "A": "1000000000000000000000",
+        "B": "60000000000000000000",
+        "C": "40000000000000000000",
+        "totalSupply": "1100000000000000000000",
+        "allowanceB_A": "25000000000000000000",
+        "block": 5
+      },
+      "stateUnchanged": true
+    },
+    {
+      "case": 2,
+      "description": "B mencoba transfer 61 SDC ke C (saldo B = 60 SDC)",
+      "sender": "B (0xFFcf8FDEE72ac11b5c542428B35EEF5769C409f0)",
+      "function": "transfer",
+      "parameters": [
+        "0x22d491Bde2303f2f43325b2108D26f1eAbA1e32b",
+        "61000000000000000000"
+      ],
+      "rejectedBeforeMined": true,
+      "error": "ERC20InsufficientBalance",
+      "errorArgs": [
+        "0xFFcf8FDEE72ac11b5c542428B35EEF5769C409f0",
+        "60000000000000000000",
+        "61000000000000000000"
+      ],
+      "stateBefore": {
+        "A": "1000000000000000000000",
+        "B": "60000000000000000000",
+        "C": "40000000000000000000",
+        "totalSupply": "1100000000000000000000",
+        "allowanceB_A": "25000000000000000000",
+        "block": 5
+      },
+      "stateAfter": {
+        "A": "1000000000000000000000",
+        "B": "60000000000000000000",
+        "C": "40000000000000000000",
+        "totalSupply": "1100000000000000000000",
+        "allowanceB_A": "25000000000000000000",
+        "block": 5
+      },
+      "stateUnchanged": true
+    },
+    {
+      "case": 3,
+      "description": "A mencoba transferFrom B ke C sebesar 26 SDC (allowance = 25 SDC)",
+      "sender": "A (0x90F8bf6A479f320ead074411a4B0e7944Ea8c9C1)",
+      "function": "transferFrom",
+      "parameters": [
+        "0xFFcf8FDEE72ac11b5c542428B35EEF5769C409f0",
+        "0x22d491Bde2303f2f43325b2108D26f1eAbA1e32b",
+        "26000000000000000000"
+      ],
+      "rejectedBeforeMined": true,
+      "error": "ERC20InsufficientAllowance",
+      "errorArgs": [
+        "0x90F8bf6A479f320ead074411a4B0e7944Ea8c9C1",
+        "25000000000000000000",
+        "26000000000000000000"
+      ],
+      "stateBefore": {
+        "A": "1000000000000000000000",
+        "B": "60000000000000000000",
+        "C": "40000000000000000000",
+        "totalSupply": "1100000000000000000000",
+        "allowanceB_A": "25000000000000000000",
+        "block": 5
+      },
+      "stateAfter": {
+        "A": "1000000000000000000000",
+        "B": "60000000000000000000",
+        "C": "40000000000000000000",
+        "totalSupply": "1100000000000000000000",
+        "allowanceB_A": "25000000000000000000",
+        "block": 5
+      },
+      "stateUnchanged": true
+    },
+    {
+      "case": 4,
+      "description": "A mencoba transferFrom B ke C sebesar 1 SDC setelah izin dicabut",
+      "sender": "A (0x90F8bf6A479f320ead074411a4B0e7944Ea8c9C1)",
+      "function": "transferFrom",
+      "parameters": [
+        "0xFFcf8FDEE72ac11b5c542428B35EEF5769C409f0",
+        "0x22d491Bde2303f2f43325b2108D26f1eAbA1e32b",
+        "1000000000000000000"
+      ],
+      "rejectedBeforeMined": true,
+      "error": "ERC20InsufficientAllowance",
+      "errorArgs": [
+        "0x90F8bf6A479f320ead074411a4B0e7944Ea8c9C1",
+        "0",
+        "1000000000000000000"
+      ],
+      "stateBefore": {
+        "A": "1000000000000000000000",
+        "B": "60000000000000000000",
+        "C": "40000000000000000000",
+        "totalSupply": "1100000000000000000000",
+        "allowanceB_A": "0",
+        "block": 6
+      },
+      "stateAfter": {
+        "A": "1000000000000000000000",
+        "B": "60000000000000000000",
+        "C": "40000000000000000000",
+        "totalSupply": "1100000000000000000000",
+        "allowanceB_A": "0",
+        "block": 6
+      },
+      "stateUnchanged": true
+    },
+    {
+      "case": "T1 (tambahan)",
+      "description": "A mencoba mintCredit amount 0 (spesifikasi: harus ditolak)",
+      "sender": "A (0x90F8bf6A479f320ead074411a4B0e7944Ea8c9C1)",
+      "function": "mintCredit",
+      "parameters": [
+        "0xFFcf8FDEE72ac11b5c542428B35EEF5769C409f0",
+        "0"
+      ],
+      "rejectedBeforeMined": true,
+      "error": "ZeroAmount",
+      "errorArgs": [],
+      "stateBefore": {
+        "A": "1000000000000000000000",
+        "B": "60000000000000000000",
+        "C": "40000000000000000000",
+        "totalSupply": "1100000000000000000000",
+        "allowanceB_A": "0",
+        "block": 6
+      },
+      "stateAfter": {
+        "A": "1000000000000000000000",
+        "B": "60000000000000000000",
+        "C": "40000000000000000000",
+        "totalSupply": "1100000000000000000000",
+        "allowanceB_A": "0",
+        "block": 6
+      },
+      "stateUnchanged": true
+    }
+  ],
+  "checks": [
+    {
+      "label": "name()",
+      "expected": "StudyCredit",
+      "actual": "StudyCredit",
+      "ok": true
+    },
+    {
+      "label": "symbol()",
+      "expected": "SDC",
+      "actual": "SDC",
+      "ok": true
+    },
+    {
+      "label": "decimals()",
+      "expected": "18",
+      "actual": "18",
+      "ok": true
+    },
+    {
+      "label": "owner() = A",
+      "expected": "0x90F8bf6A479f320ead074411a4B0e7944Ea8c9C1",
+      "actual": "0x90F8bf6A479f320ead074411a4B0e7944Ea8c9C1",
+      "ok": true
+    },
+    {
+      "label": "totalSupply() (unit terkecil)",
+      "expected": "1000000000000000000000",
+      "actual": "1000000000000000000000",
+      "ok": true
+    },
+    {
+      "label": "balanceOf(A)",
+      "expected": "1000000000000000000000",
+      "actual": "1000000000000000000000",
+      "ok": true
+    },
+    {
+      "label": "balanceOf(B)",
+      "expected": "0",
+      "actual": "0",
+      "ok": true
+    },
+    {
+      "label": "balanceOf(C)",
+      "expected": "0",
+      "actual": "0",
+      "ok": true
+    },
+    {
+      "label": "balanceOf(B)",
+      "expected": "100000000000000000000",
+      "actual": "100000000000000000000",
+      "ok": true
+    },
+    {
+      "label": "totalSupply()",
+      "expected": "1100000000000000000000",
+      "actual": "1100000000000000000000",
+      "ok": true
+    },
+    {
+      "label": "balanceOf(B)",
+      "expected": "75000000000000000000",
+      "actual": "75000000000000000000",
+      "ok": true
+    },
+    {
+      "label": "balanceOf(C)",
+      "expected": "25000000000000000000",
+      "actual": "25000000000000000000",
+      "ok": true
+    },
+    {
+      "label": "allowance(B, A)",
+      "expected": "40000000000000000000",
+      "actual": "40000000000000000000",
+      "ok": true
+    },
+    {
+      "label": "balanceOf(B) (approve tidak mengubah saldo)",
+      "expected": "75000000000000000000",
+      "actual": "75000000000000000000",
+      "ok": true
+    },
+    {
+      "label": "balanceOf(C)",
+      "expected": "25000000000000000000",
+      "actual": "25000000000000000000",
+      "ok": true
+    },
+    {
+      "label": "balanceOf(A)",
+      "expected": "1000000000000000000000",
+      "actual": "1000000000000000000000",
+      "ok": true
+    },
+    {
+      "label": "balanceOf(B)",
+      "expected": "60000000000000000000",
+      "actual": "60000000000000000000",
+      "ok": true
+    },
+    {
+      "label": "balanceOf(C)",
+      "expected": "40000000000000000000",
+      "actual": "40000000000000000000",
+      "ok": true
+    },
+    {
+      "label": "totalSupply()",
+      "expected": "1100000000000000000000",
+      "actual": "1100000000000000000000",
+      "ok": true
+    },
+    {
+      "label": "allowance(B, A) akhir",
+      "expected": "25000000000000000000",
+      "actual": "25000000000000000000",
+      "ok": true
+    },
+    {
+      "label": "allowance(B, A) setelah dicabut",
+      "expected": "0",
+      "actual": "0",
+      "ok": true
+    }
+  ],
+  "finalMainSequence": {
+    "A": "1000000000000000000000",
+    "B": "60000000000000000000",
+    "C": "40000000000000000000",
+    "totalSupply": "1100000000000000000000",
+    "allowanceB_A": "25000000000000000000",
+    "block": 5
+  },
+  "finalState": {
+    "A": "1000000000000000000000",
+    "B": "60000000000000000000",
+    "C": "40000000000000000000",
+    "totalSupply": "1100000000000000000000",
+    "allowanceB_A": "0",
+    "block": 6
+  }
+}

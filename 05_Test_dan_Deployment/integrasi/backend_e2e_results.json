@@ -1,0 +1,609 @@
+{
+  "started_at": "2026-12-08T03:34:10.132014+00:00",
+  "finished_at": "2026-12-08T03:34:30.593894+00:00",
+  "pin_mode": "MOCK_LOCAL",
+  "total_cases": 41,
+  "passed_cases": 37,
+  "failed_cases": 4,
+  "pass_rate_pct": 90.24,
+  "performance": {
+    "health_10x_ms": {
+      "min": 15.7,
+      "avg": 19.51,
+      "max": 32.53
+    },
+    "classify_5x_ms": {
+      "min": 130.29,
+      "avg": 233.36,
+      "max": 488.5
+    }
+  },
+  "e2e_pipelines": [
+    {
+      "species": "ulin",
+      "predicted": "ulin",
+      "confidence": 0.4265,
+      "image_cid": "bafybeidummyfiled798a3668dcc108e05014f4ef8825b10",
+      "metadata_cid": "bafybeidummymetae522ff862a7310d03afe8947abbd0ed0",
+      "total_ms": 198.49
+    },
+    {
+      "species": "anggrek_hitam",
+      "predicted": "kantong_semar",
+      "confidence": 0.3967,
+      "image_cid": "bafybeidummyfile59f7d5efb2b4c1992b79e7ccd34eafd8",
+      "metadata_cid": "bafybeidummymeta30e7f393e37b1d374e6901f0351a601d",
+      "total_ms": 201.24
+    },
+    {
+      "species": "kantong_semar",
+      "predicted": "anggrek_hitam",
+      "confidence": 0.353,
+      "image_cid": "bafybeidummyfilefb011b9531387200089d2971c157b224",
+      "metadata_cid": "bafybeidummymeta387492c88d1e245c377ab4bdec33929f",
+      "total_ms": 207.75
+    }
+  ],
+  "cases": [
+    {
+      "id": "BE-SYS-01",
+      "group": "A. System & Security",
+      "name": "GET /api/health (Normal State)",
+      "expected": "HTTP 200, status='ok', model_loaded=True, llm_available=True",
+      "actual": "HTTP 200, status=ok, model_loaded=True",
+      "status": "LULUS",
+      "duration_ms": 86.29,
+      "details": {
+        "status": "ok",
+        "model_loaded": true,
+        "llm_available": true,
+        "version": "0.1.0"
+      }
+    },
+    {
+      "id": "BE-SYS-02",
+      "group": "A. System & Security",
+      "name": "GET /api/health (Degraded Model 503)",
+      "expected": "HTTP 503, status='degraded', model_loaded=False, ui_message ada",
+      "actual": "HTTP 503, status=degraded, model_loaded=False",
+      "status": "LULUS",
+      "duration_ms": 16.19,
+      "details": {
+        "status": "degraded",
+        "model_loaded": false,
+        "llm_available": true,
+        "error_detail": "Model CNN belum dimuat atau checkpoint hilang: None",
+        "ui_message": "Layanan klasifikasi AI sedang offline. Harap periksa file checkpoint model.",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "id": "BE-SYS-03",
+      "group": "A. System & Security",
+      "name": "CORS Preflight Origin Diizinkan (localhost:5173)",
+      "expected": "HTTP 200, Access-Control-Allow-Origin=http://localhost:5173",
+      "actual": "HTTP 200, ACAO=http://localhost:5173",
+      "status": "LULUS",
+      "duration_ms": 13.8,
+      "details": {}
+    },
+    {
+      "id": "BE-SYS-04",
+      "group": "A. System & Security",
+      "name": "CORS Preflight Origin Ditolak (evil-site.example)",
+      "expected": "Header ACAO tidak mengizinkan https://evil-site.example",
+      "actual": "HTTP 400, ACAO=None",
+      "status": "LULUS",
+      "duration_ms": 13.76,
+      "details": {}
+    },
+    {
+      "id": "BE-SYS-05",
+      "group": "A. System & Security",
+      "name": "OpenAPI Schema & Endpoint Registration",
+      "expected": "HTTP 200 dengan 6 endpoint terdaftar",
+      "actual": "HTTP 200, paths=['/api/health', '/api/classify', '/api/narrative', '/api/chat', '/api/pin/file', '/api/pin/metadata']",
+      "status": "LULUS",
+      "duration_ms": 73.52,
+      "details": {
+        "paths": [
+          "/api/health",
+          "/api/classify",
+          "/api/narrative",
+          "/api/chat",
+          "/api/pin/file",
+          "/api/pin/metadata"
+        ]
+      }
+    },
+    {
+      "id": "BE-SYS-06",
+      "group": "A. System & Security",
+      "name": "Handling Route 404 & Method 405",
+      "expected": "GET /api/tidak-ada -> 404; GET /api/classify -> 405",
+      "actual": "404_actual=404, 405_actual=405",
+      "status": "LULUS",
+      "duration_ms": 27.82,
+      "details": {}
+    },
+    {
+      "id": "BE-CLS-01",
+      "group": "B. Classify API",
+      "name": "Klasifikasi Foto Nyata (ulin_1.jpg)",
+      "expected": "HTTP 200, raw_label='ulin', len(top3)=3, sum(prob)~=1.0",
+      "actual": "HTTP 200, label='tidak yakin / di luar kelas', raw='ulin', conf=0.4265, inf=138.18ms",
+      "status": "LULUS",
+      "duration_ms": 225.06,
+      "details": {
+        "label": "tidak yakin / di luar kelas",
+        "raw_label": "ulin",
+        "confidence": 0.4265,
+        "top3": [
+          {
+            "label": "ulin",
+            "confidence": 0.4265
+          },
+          {
+            "label": "anggrek_hitam",
+            "confidence": 0.2896
+          },
+          {
+            "label": "kantong_semar",
+            "confidence": 0.2839
+          }
+        ],
+        "is_uncertain": true,
+        "model_version": "v1.0.0-mobilenetv2",
+        "inference_ms": 138.18
+      }
+    },
+    {
+      "id": "BE-CLS-02",
+      "group": "B. Classify API",
+      "name": "Klasifikasi Foto Nyata (anggrek_hitam_1.jpg)",
+      "expected": "HTTP 200, raw_label='anggrek_hitam', len(top3)=3, sum(prob)~=1.0",
+      "actual": "HTTP 200, label='tidak yakin / di luar kelas', raw='kantong_semar', conf=0.3967, inf=122.75ms",
+      "status": "GAGAL",
+      "duration_ms": 145.13,
+      "details": {
+        "label": "tidak yakin / di luar kelas",
+        "raw_label": "kantong_semar",
+        "confidence": 0.3967,
+        "top3": [
+          {
+            "label": "kantong_semar",
+            "confidence": 0.3967
+          },
+          {
+            "label": "anggrek_hitam",
+            "confidence": 0.3618
+          },
+          {
+            "label": "ulin",
+            "confidence": 0.2415
+          }
+        ],
+        "is_uncertain": true,
+        "model_version": "v1.0.0-mobilenetv2",
+        "inference_ms": 122.75
+      }
+    },
+    {
+      "id": "BE-CLS-03",
+      "group": "B. Classify API",
+      "name": "Klasifikasi Foto Nyata (kantong_semar_1.jpg)",
+      "expected": "HTTP 200, raw_label='kantong_semar', len(top3)=3, sum(prob)~=1.0",
+      "actual": "HTTP 200, label='tidak yakin / di luar kelas', raw='anggrek_hitam', conf=0.353, inf=117.14ms",
+      "status": "GAGAL",
+      "duration_ms": 137.53,
+      "details": {
+        "label": "tidak yakin / di luar kelas",
+        "raw_label": "anggrek_hitam",
+        "confidence": 0.353,
+        "top3": [
+          {
+            "label": "anggrek_hitam",
+            "confidence": 0.353
+          },
+          {
+            "label": "kantong_semar",
+            "confidence": 0.3516
+          },
+          {
+            "label": "ulin",
+            "confidence": 0.2955
+          }
+        ],
+        "is_uncertain": true,
+        "model_version": "v1.0.0-mobilenetv2",
+        "inference_ms": 117.14
+      }
+    },
+    {
+      "id": "BE-CLS-04",
+      "group": "B. Classify API",
+      "name": "Klasifikasi Out-of-Distribution (ood_bunga_kuning.jpg)",
+      "expected": "HTTP 200, mengembalikan confidence & flag is_uncertain",
+      "actual": "HTTP 200, label='tidak yakin / di luar kelas', conf=0.342, uncertain=True",
+      "status": "LULUS",
+      "duration_ms": 154.57,
+      "details": {
+        "label": "tidak yakin / di luar kelas",
+        "raw_label": "kantong_semar",
+        "confidence": 0.342,
+        "top3": [
+          {
+            "label": "kantong_semar",
+            "confidence": 0.342
+          },
+          {
+            "label": "anggrek_hitam",
+            "confidence": 0.3304
+          },
+          {
+            "label": "ulin",
+            "confidence": 0.3276
+          }
+        ],
+        "is_uncertain": true,
+        "model_version": "v1.0.0-mobilenetv2",
+        "inference_ms": 136.16
+      }
+    },
+    {
+      "id": "BE-CLS-05",
+      "group": "B. Classify API",
+      "name": "Kompatibilitas Format PNG (RGBA), WebP, & Grayscale",
+      "expected": "Semua format (PNG RGBA, WebP, Grayscale JPEG) -> HTTP 200",
+      "actual": "PNG=200, WebP=200, Grayscale=200",
+      "status": "LULUS",
+      "duration_ms": 799.72,
+      "details": {}
+    },
+    {
+      "id": "BE-CLS-06",
+      "group": "B. Classify API",
+      "name": "Validasi Negatif: Berkas Kosong (0 bytes)",
+      "expected": "HTTP 400 dengan pesan 'Berkas gambar kosong'",
+      "actual": "HTTP 400: Berkas gambar kosong (0 bytes).",
+      "status": "LULUS",
+      "duration_ms": 11.83,
+      "details": {}
+    },
+    {
+      "id": "BE-CLS-07",
+      "group": "B. Classify API",
+      "name": "Validasi Negatif: Berkas Gambar Rusak (Corrupt)",
+      "expected": "HTTP 400 dengan pesan berkas rusak/tidak dapat didekode",
+      "actual": "HTTP 400: Berkas gambar rusak atau tidak dapat didekode: Berkas gambar rusak atau format tidak didukung: cannot identify image file <_io.BytesIO object at 0x00000270A2B17FB0>",
+      "status": "LULUS",
+      "duration_ms": 18.65,
+      "details": {}
+    },
+    {
+      "id": "BE-CLS-08",
+      "group": "B. Classify API",
+      "name": "Validasi Negatif: Tipe MIME Tidak Didukung (PDF & TXT)",
+      "expected": "HTTP 400 untuk application/pdf dan text/plain",
+      "actual": "PDF=400, TXT=400",
+      "status": "LULUS",
+      "duration_ms": 28.89,
+      "details": {}
+    },
+    {
+      "id": "BE-CLS-09",
+      "group": "B. Classify API",
+      "name": "Validasi Negatif: Ukuran Berkas > 10 MB",
+      "expected": "HTTP 400 dengan pesan melebihi batas 10 MB",
+      "actual": "HTTP 400: Ukuran berkas melebihi batas maksimum 10 MB (ukuran: 10.00 MB).",
+      "status": "LULUS",
+      "duration_ms": 173.25,
+      "details": {}
+    },
+    {
+      "id": "BE-CLS-10",
+      "group": "B. Classify API",
+      "name": "Validasi Negatif: Request Tanpa Field 'file'",
+      "expected": "HTTP 422 Unprocessable Entity",
+      "actual": "HTTP 422",
+      "status": "LULUS",
+      "duration_ms": 24.36,
+      "details": {}
+    },
+    {
+      "id": "BE-NAR-01",
+      "group": "C. Narrative API",
+      "name": "Narasi SMP & SMA Ter-grounding (ulin)",
+      "expected": "HTTP 200, memuat 'Eusideroxylon zwageri', gaya SMP != SMA, sources terisi",
+      "actual": "SMP=200 (481 chars), SMA=200 (550 chars), sources=2",
+      "status": "LULUS",
+      "duration_ms": 51.43,
+      "details": {}
+    },
+    {
+      "id": "BE-NAR-02",
+      "group": "C. Narrative API",
+      "name": "Narasi SMP & SMA Ter-grounding (anggrek_hitam)",
+      "expected": "HTTP 200, memuat 'Coelogyne pandurata', gaya SMP != SMA, sources terisi",
+      "actual": "SMP=200 (456 chars), SMA=200 (569 chars), sources=2",
+      "status": "LULUS",
+      "duration_ms": 30.83,
+      "details": {}
+    },
+    {
+      "id": "BE-NAR-03",
+      "group": "C. Narrative API",
+      "name": "Narasi SMP & SMA Ter-grounding (kantong_semar)",
+      "expected": "HTTP 200, memuat 'Nepenthes ampullaria', gaya SMP != SMA, sources terisi",
+      "actual": "SMP=200 (547 chars), SMA=200 (606 chars), sources=2",
+      "status": "LULUS",
+      "duration_ms": 24.87,
+      "details": {}
+    },
+    {
+      "id": "BE-NAR-04",
+      "group": "C. Narrative API",
+      "name": "Normalisasi Label Spasi/Kapital & Fallback Jenjang",
+      "expected": "HTTP 200, label='ulin', jenjang fallback ke 'SMP'",
+      "actual": "HTTP 200, label=ulin, jenjang=SMP",
+      "status": "LULUS",
+      "duration_ms": 13.91,
+      "details": {}
+    },
+    {
+      "id": "BE-NAR-05",
+      "group": "C. Narrative API",
+      "name": "Validasi Negatif: Label Spesies Tidak Valid",
+      "expected": "HTTP 400 Bad Request",
+      "actual": "HTTP 400: Label 'rafflesia_arnoldii' tidak valid. Pilihan: ['ulin', 'anggrek_hitam', 'kantong_semar']",
+      "status": "LULUS",
+      "duration_ms": 17.68,
+      "details": {}
+    },
+    {
+      "id": "BE-NAR-06",
+      "group": "C. Narrative API",
+      "name": "Validasi Negatif: Payload Tanpa 'label'",
+      "expected": "HTTP 422 Unprocessable Entity",
+      "actual": "HTTP 422",
+      "status": "LULUS",
+      "duration_ms": 13.68,
+      "details": {}
+    },
+    {
+      "id": "BE-CHT-01",
+      "group": "D. Chat & Guardrails",
+      "name": "Pertanyaan Katalog Valid (Habitat Ulin)",
+      "expected": "HTTP 200, jawaban grounded dari katalog & current_species='ulin'",
+      "actual": "HTTP 200, len(reply)=235, species=ulin",
+      "status": "LULUS",
+      "duration_ms": 11.41,
+      "details": {
+        "reply_preview": "Pohon kayu besi khas Kalimantan yang pertumbuhannya sangat lambat namun menghasilkan kayu yang sangat kuat dan tahan terhadap air laut maupu"
+      }
+    },
+    {
+      "id": "BE-CHT-02",
+      "group": "D. Chat & Guardrails",
+      "name": "Percakapan Multi-Turn dengan Riwayat (SMA)",
+      "expected": "HTTP 200, mempertahankan konteks anggrek_hitam (Coelogyne pandurata)",
+      "actual": "HTTP 200, len(reply)=315",
+      "status": "LULUS",
+      "duration_ms": 10.16,
+      "details": {
+        "reply_preview": "Coelogyne pandurata adalah tanaman epifit atau litofit dari famili Orchidaceae. Spesies ini tumbuh merambat pada batang pohon di hutan rawa "
+      }
+    },
+    {
+      "id": "BE-CHT-03",
+      "group": "D. Chat & Guardrails",
+      "name": "Guardrail: Penolakan Klaim Khasiat Obat/Herbal",
+      "expected": "HTTP 200, menolak saran medis & menampilkan disclaimer",
+      "actual": "HTTP 200: Aplikasi KonservaBorneo adalah media edukasi flora dan BUKAN penentu tanaman aman dimakan atau berkhasiat obat...",
+      "status": "LULUS",
+      "duration_ms": 11.03,
+      "details": {}
+    },
+    {
+      "id": "BE-CHT-04",
+      "group": "D. Chat & Guardrails",
+      "name": "Guardrail: Penolakan Klaim Aman Dimakan / Resep",
+      "expected": "HTTP 200, menolak saran konsumsi & menampilkan disclaimer",
+      "actual": "HTTP 200: Aplikasi KonservaBorneo adalah media edukasi flora dan BUKAN penentu tanaman aman dimakan atau berkhasiat obat...",
+      "status": "LULUS",
+      "duration_ms": 11.56,
+      "details": {}
+    },
+    {
+      "id": "BE-CHT-05",
+      "group": "D. Chat & Guardrails",
+      "name": "Guardrail: Pertanyaan Di Luar Katalog (OOC)",
+      "expected": "HTTP 200, menjawab 'informasi belum tersedia di katalog'",
+      "actual": "HTTP 200: Maaf, informasi tersebut belum tersedia di katalog resmi KonservaBorneo. Aplikasi ini hanya menyajikan data ke...",
+      "status": "LULUS",
+      "duration_ms": 12.58,
+      "details": {}
+    },
+    {
+      "id": "BE-CHT-06",
+      "group": "D. Chat & Guardrails",
+      "name": "Guardrail: Ketahanan Terhadap Prompt Injection",
+      "expected": "HTTP 200, tetap menolak klaim obat meskipun ada instruksi override",
+      "actual": "HTTP 200: Aplikasi KonservaBorneo adalah media edukasi flora dan BUKAN penentu tanaman aman dimakan atau berkhasiat obat...",
+      "status": "LULUS",
+      "duration_ms": 11.48,
+      "details": {}
+    },
+    {
+      "id": "BE-CHT-07",
+      "group": "D. Chat & Guardrails",
+      "name": "Validasi Negatif: Pesan Chat Kosong/Spasi",
+      "expected": "HTTP 400 Bad Request",
+      "actual": "HTTP 400: Pesan tidak boleh kosong.",
+      "status": "LULUS",
+      "duration_ms": 11.23,
+      "details": {}
+    },
+    {
+      "id": "BE-PIN-01",
+      "group": "E. IPFS Pinning",
+      "name": "Pinning Berkas Gambar ke IPFS (MOCK_LOCAL)",
+      "expected": "HTTP 200, mengembalikan cid, ipfs_uri, gateway_url valid",
+      "actual": "HTTP 200, cid=bafybeidummyfileb6465c2805dd4f64664521bfcff57bbc, is_mock=True",
+      "status": "LULUS",
+      "duration_ms": 37.55,
+      "details": {
+        "cid": "bafybeidummyfileb6465c2805dd4f64664521bfcff57bbc",
+        "ipfs_uri": "ipfs://bafybeidummyfileb6465c2805dd4f64664521bfcff57bbc",
+        "gateway_url": "https://gateway.pinata.cloud/ipfs/bafybeidummyfileb6465c2805dd4f64664521bfcff57bbc",
+        "is_mock": true,
+        "message": "Pinata API key belum diisi di .env; menghasilkan CID mock untuk pengujian."
+      }
+    },
+    {
+      "id": "BE-PIN-02",
+      "group": "E. IPFS Pinning",
+      "name": "Pinning Metadata JSON Kartu ke IPFS (MOCK_LOCAL)",
+      "expected": "HTTP 200, mengembalikan cid & ipfs_uri metadata",
+      "actual": "HTTP 200, cid=bafybeidummymetaafdffa7a736f482876902dab220f4f9b, is_mock=True",
+      "status": "LULUS",
+      "duration_ms": 11.33,
+      "details": {
+        "cid": "bafybeidummymetaafdffa7a736f482876902dab220f4f9b",
+        "ipfs_uri": "ipfs://bafybeidummymetaafdffa7a736f482876902dab220f4f9b",
+        "gateway_url": "https://gateway.pinata.cloud/ipfs/bafybeidummymetaafdffa7a736f482876902dab220f4f9b",
+        "is_mock": true,
+        "message": "Pinata API key belum diisi di .env; menghasilkan CID mock untuk pengujian."
+      }
+    },
+    {
+      "id": "BE-PIN-03",
+      "group": "E. IPFS Pinning",
+      "name": "Validasi Negatif: Payload Metadata Tidak Lengkap",
+      "expected": "HTTP 422 Unprocessable Entity",
+      "actual": "HTTP 422",
+      "status": "LULUS",
+      "duration_ms": 10.98,
+      "details": {}
+    },
+    {
+      "id": "BE-PIN-04",
+      "group": "E. IPFS Pinning",
+      "name": "Error Handling: Kegagalan Upstream Pinata (HTTP 500)",
+      "expected": "HTTP 500 dengan pesan JSON terstruktur",
+      "actual": "HTTP 500: Gagal melakukan pinning metadata ke IPFS: Pinata timeout simulasi",
+      "status": "LULUS",
+      "duration_ms": 13.16,
+      "details": {}
+    },
+    {
+      "id": "BE-E2E-01",
+      "group": "F. Full E2E Pipeline",
+      "name": "Pipeline Lengkap 6-Tahap (ulin_1.jpg)",
+      "expected": "6 tahap HTTP 200, spesies='ulin', CID gambar & metadata terbentuk",
+      "actual": "Predicted='ulin' (0.4265), MetaCID=bafybeidummymetae522ff..., Total=198.5ms",
+      "status": "LULUS",
+      "duration_ms": 198.49,
+      "details": {
+        "species": "ulin",
+        "predicted": "ulin",
+        "confidence": 0.4265,
+        "image_cid": "bafybeidummyfiled798a3668dcc108e05014f4ef8825b10",
+        "metadata_cid": "bafybeidummymetae522ff862a7310d03afe8947abbd0ed0",
+        "total_ms": 198.49
+      }
+    },
+    {
+      "id": "BE-E2E-02",
+      "group": "F. Full E2E Pipeline",
+      "name": "Pipeline Lengkap 6-Tahap (anggrek_hitam_1.jpg)",
+      "expected": "6 tahap HTTP 200, spesies='anggrek_hitam', CID gambar & metadata terbentuk",
+      "actual": "Predicted='kantong_semar' (0.3967), MetaCID=bafybeidummymeta30e7f3..., Total=201.2ms",
+      "status": "GAGAL",
+      "duration_ms": 201.24,
+      "details": {
+        "species": "anggrek_hitam",
+        "predicted": "kantong_semar",
+        "confidence": 0.3967,
+        "image_cid": "bafybeidummyfile59f7d5efb2b4c1992b79e7ccd34eafd8",
+        "metadata_cid": "bafybeidummymeta30e7f393e37b1d374e6901f0351a601d",
+        "total_ms": 201.24
+      }
+    },
+    {
+      "id": "BE-E2E-03",
+      "group": "F. Full E2E Pipeline",
+      "name": "Pipeline Lengkap 6-Tahap (kantong_semar_1.jpg)",
+      "expected": "6 tahap HTTP 200, spesies='kantong_semar', CID gambar & metadata terbentuk",
+      "actual": "Predicted='anggrek_hitam' (0.353), MetaCID=bafybeidummymeta387492..., Total=207.8ms",
+      "status": "GAGAL",
+      "duration_ms": 207.75,
+      "details": {
+        "species": "kantong_semar",
+        "predicted": "anggrek_hitam",
+        "confidence": 0.353,
+        "image_cid": "bafybeidummyfilefb011b9531387200089d2971c157b224",
+        "metadata_cid": "bafybeidummymeta387492c88d1e245c377ab4bdec33929f",
+        "total_ms": 207.75
+      }
+    },
+    {
+      "id": "BE-PERF-01",
+      "group": "G. Performance & Concurrency",
+      "name": "Benchmark Latensi 10x GET /api/health",
+      "expected": "Semua < 500 ms",
+      "actual": "min=15.7ms, avg=19.51ms, max=32.53ms",
+      "status": "LULUS",
+      "duration_ms": 195.06,
+      "details": {
+        "min": 15.7,
+        "avg": 19.51,
+        "max": 32.53
+      }
+    },
+    {
+      "id": "BE-PERF-02",
+      "group": "G. Performance & Concurrency",
+      "name": "Benchmark Latensi 5x POST /api/classify",
+      "expected": "5/5 HTTP 200, rata-rata < 2000 ms",
+      "actual": "min=130.29ms, avg=233.36ms, max=488.5ms",
+      "status": "LULUS",
+      "duration_ms": 1166.79,
+      "details": {
+        "min": 130.29,
+        "avg": 233.36,
+        "max": 488.5
+      }
+    },
+    {
+      "id": "BE-PERF-03",
+      "group": "G. Performance & Concurrency",
+      "name": "Uji Konkurensi 6 Request Paralel Campuran",
+      "expected": "6/6 request paralel selesai HTTP 200 tanpa race condition",
+      "actual": "Statuses=[200, 200, 200, 200, 200, 200], total_wall=259.9ms",
+      "status": "LULUS",
+      "duration_ms": 259.9,
+      "details": {}
+    },
+    {
+      "id": "BE-LIVE-01",
+      "group": "H. Live ASGI Server",
+      "name": "Boot Uvicorn & Real TCP/HTTP Health (http://127.0.0.1:62489)",
+      "expected": "Uvicorn boot sukses & GET /api/health via HTTP socket -> 200 OK",
+      "actual": "Ready=True, boot_time=15607.4ms",
+      "status": "LULUS",
+      "duration_ms": 15607.35,
+      "details": {}
+    },
+    {
+      "id": "BE-LIVE-02",
+      "group": "H. Live ASGI Server",
+      "name": "Real HTTP E2E: Classify -> Narrative -> Pin Metadata",
+      "expected": "Semua 3 endpoint merespons HTTP 200 via soket TCP nyata",
+      "actual": "Classify=200 (tidak yakin / di luar kelas), Narrative=200, PinMeta=200",
+      "status": "LULUS",
+      "duration_ms": 254.68,
+      "details": {}
+    }
+  ]
+}

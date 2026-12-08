@@ -1,0 +1,70 @@
+{
+  "sha256_vs_algoritma": {
+    "teks": "POLNES",
+    "sha256": "738cd9d5c86744a38720dde136b091f67909015e8a6c8bcaf3b146e87157bffa",
+    "keccak256": "725406638e78428521d6b4c020ee618e7e8bd0408148111cb80e7848dfd3eeba",
+    "sha3_256": "a62b4573c96eef4af2fd7e7acec8a839789f6b2fa30c13b3adf85ba561d14528",
+    "keccakSamaDenganSha3": false
+  },
+  "knownAnswer": {
+    "SHA-256(\"abc\")": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+    "SHA-256(\"abc\") benar": true,
+    "Keccak-256(\"\")": "c5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470",
+    "Keccak-256(\"\") benar": true,
+    "SHA3-256(\"\")": "a7ffc6f8bf1ed76651c14756a061d662f580ff4de43b49fa82d80a4b80f8434a",
+    "SHA3-256(\"\") benar": true
+  },
+  "pasangan": [
+    {
+      "label": "Kapitalisasi",
+      "a": "\"POLNES\"",
+      "b": "\"Polnes\"",
+      "byteA": "504f4c4e4553",
+      "byteB": "506f6c6e6573",
+      "sha256A": "738cd9d5c86744a38720dde136b091f67909015e8a6c8bcaf3b146e87157bffa",
+      "sha256B": "9b7c0f3e00d582c30e68503cb6d1cbd9793bdf16b23b2be8ece2fa918a29d1c0",
+      "changedBits": 124,
+      "changedBitsPct": 48.4
+    },
+    {
+      "label": "Spasi di akhir",
+      "a": "\"POLNES\"",
+      "b": "\"POLNES \"",
+      "byteA": "504f4c4e4553",
+      "byteB": "504f4c4e455320",
+      "sha256A": "738cd9d5c86744a38720dde136b091f67909015e8a6c8bcaf3b146e87157bffa",
+      "sha256B": "1bde73986297c8336420290e095bac007507f7ef09aa1a3f42d58ea2d1a365b0",
+      "changedBits": 126,
+      "changedBitsPct": 49.2
+    },
+    {
+      "label": "Newline di akhir (LF)",
+      "a": "\"POLNES\"",
+      "b": "\"POLNES\\n\"",
+      "byteA": "504f4c4e4553",
+      "byteB": "504f4c4e45530a",
+      "sha256A": "738cd9d5c86744a38720dde136b091f67909015e8a6c8bcaf3b146e87157bffa",
+      "sha256B": "eb4b984a54476c1769bb1736143fced58a5a4a306b9e1975e32bb0575399d865",
+      "changedBits": 138,
+      "changedBitsPct": 53.9
+    },
+    {
+      "label": "Newline Windows (CRLF) vs LF",
+      "a": "\"POLNES\\n\"",
+      "b": "\"POLNES\\r\\n\"",
+      "byteA": "504f4c4e45530a",
+      "byteB": "504f4c4e45530d0a",
+      "sha256A": "eb4b984a54476c1769bb1736143fced58a5a4a306b9e1975e32bb0575399d865",
+      "sha256B": "d3cecf905aa426cfc99ca1cb2e1bf98e5fd94fc85aaebf80ee70e0fc3b3a3d4f",
+      "changedBits": 125,
+      "changedBitsPct": 48.8
+    }
+  ],
+  "encoding": {
+    "teks \"0x4142\" (6 karakter)": "7e5df3e90951274881cdada72dd391a2e0d0064992f7c626cdfc1fc141cfe0e4",
+    "dua byte 41 42": "38164fbd17603d73f696b8b4d72664d735bb6a7c88577687fd2ae33fd6964153",
+    "teks \"AB\" (byte 41 42)": "38164fbd17603d73f696b8b4d72664d735bb6a7c88577687fd2ae33fd6964153",
+    "teks \"0x4142\" sama dengan byte 41 42": false,
+    "byte 41 42 sama dengan teks \"AB\"": true
+  }
+}

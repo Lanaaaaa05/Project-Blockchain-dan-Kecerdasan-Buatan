@@ -1,0 +1,218 @@
+{
+  "difficultyJaringan": 2,
+  "target": "452312848583266388373324160190187140051835877600158453279131187530910662655",
+  "genesis": {
+    "nonce": 23,
+    "hash": "009ed6a11e5d68ad9599bc586b316d7b1729e9a9a58696d2942f690919f644f0",
+    "header": [
+      1,
+      0,
+      "0000000000000000000000000000000000000000000000000000000000000000",
+      "dbc1b4c900ffe48d575b5da5c638040125f65db0fe3e24494b76ea986457d986",
+      0,
+      1700000000,
+      "00ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      23
+    ]
+  },
+  "A1_TX01": {
+    "nonce": 36,
+    "attempts": 37,
+    "hash": "00e2f75a78003e7801eccba5309760d11e66404e304d6f5dae81d1ff142af5b1",
+    "validasi": true,
+    "saldo_A_B_C": "30/70/0",
+    "state": {
+      "balances": {
+        "A": 30,
+        "B": 70,
+        "C": 0
+      },
+      "nonces": {
+        "A": 1,
+        "B": 0,
+        "C": 0
+      }
+    },
+    "header": [
+      1,
+      1,
+      "009ed6a11e5d68ad9599bc586b316d7b1729e9a9a58696d2942f690919f644f0",
+      "b7749a691da689e9f353e9a4d8b6fdd8e4298bf0689bf673da489f318e4784aa",
+      1,
+      1700000001,
+      "00ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      36
+    ]
+  },
+  "B1_TX02": {
+    "nonce": 618,
+    "attempts": 619,
+    "hash": "00b4a8137b2621e00dcda4832f1325af6e595ff5248db18861ae9137a7fe7df0",
+    "validasi": true,
+    "saldo_A_B_C": "30/0/70",
+    "state": {
+      "balances": {
+        "A": 30,
+        "B": 0,
+        "C": 70
+      },
+      "nonces": {
+        "A": 1,
+        "B": 0,
+        "C": 0
+      }
+    }
+  },
+  "TX01_TX02_satu_blok": {
+    "powValid": true,
+    "validasi": false,
+    "error": "account nonce mismatch"
+  },
+  "TX02_nonce_1": {
+    "powValid": true,
+    "validasi": false,
+    "error": "insufficient balance"
+  },
+  "fork_work_sama": {
+    "adopted": false,
+    "reason": "equal work: incumbent kept",
+    "workA": "256",
+    "workB": "256"
+  },
+  "fork_B_ditambah_blok_kosong": {
+    "adopted": true,
+    "reason": "candidate has more accumulated work",
+    "workA": "256",
+    "workB": "512",
+    "saldo_A_B_C": "30/0/70",
+    "state": {
+      "balances": {
+        "A": 30,
+        "B": 0,
+        "C": 70
+      },
+      "nonces": {
+        "A": 1,
+        "B": 0,
+        "C": 0
+      }
+    }
+  },
+  "chainA": [
+    {
+      "index": 0,
+      "previousHash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "merkleRoot": "dbc1b4c900ffe48d575b5da5c638040125f65db0fe3e24494b76ea986457d986",
+      "txCount": 0,
+      "timestamp": 1700000000,
+      "difficulty": 2,
+      "target": "00ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "transactions": [],
+      "nonce": 23,
+      "hash": "009ed6a11e5d68ad9599bc586b316d7b1729e9a9a58696d2942f690919f644f0"
+    },
+    {
+      "index": 1,
+      "previousHash": "009ed6a11e5d68ad9599bc586b316d7b1729e9a9a58696d2942f690919f644f0",
+      "merkleRoot": "b7749a691da689e9f353e9a4d8b6fdd8e4298bf0689bf673da489f318e4784aa",
+      "txCount": 1,
+      "timestamp": 1700000001,
+      "difficulty": 2,
+      "target": "00ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "transactions": [
+        {
+          "id": "TX01",
+          "from": "A",
+          "to": "B",
+          "amount": 70,
+          "nonce": 0,
+          "memo": "KARYA01"
+        }
+      ],
+      "nonce": 36,
+      "hash": "00e2f75a78003e7801eccba5309760d11e66404e304d6f5dae81d1ff142af5b1"
+    }
+  ],
+  "chainB": [
+    {
+      "index": 0,
+      "previousHash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "merkleRoot": "dbc1b4c900ffe48d575b5da5c638040125f65db0fe3e24494b76ea986457d986",
+      "txCount": 0,
+      "timestamp": 1700000000,
+      "difficulty": 2,
+      "target": "00ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "transactions": [],
+      "nonce": 23,
+      "hash": "009ed6a11e5d68ad9599bc586b316d7b1729e9a9a58696d2942f690919f644f0"
+    },
+    {
+      "index": 1,
+      "previousHash": "009ed6a11e5d68ad9599bc586b316d7b1729e9a9a58696d2942f690919f644f0",
+      "merkleRoot": "631854553d5fecb6541f927fd5a46927a6e1cf4f4ba69cc80015f10ce100685f",
+      "txCount": 1,
+      "timestamp": 1700000001,
+      "difficulty": 2,
+      "target": "00ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "transactions": [
+        {
+          "id": "TX02",
+          "from": "A",
+          "to": "C",
+          "amount": 70,
+          "nonce": 0,
+          "memo": "KARYA02"
+        }
+      ],
+      "nonce": 618,
+      "hash": "00b4a8137b2621e00dcda4832f1325af6e595ff5248db18861ae9137a7fe7df0"
+    }
+  ],
+  "chainB2": [
+    {
+      "index": 0,
+      "previousHash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "merkleRoot": "dbc1b4c900ffe48d575b5da5c638040125f65db0fe3e24494b76ea986457d986",
+      "txCount": 0,
+      "timestamp": 1700000000,
+      "difficulty": 2,
+      "target": "00ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "transactions": [],
+      "nonce": 23,
+      "hash": "009ed6a11e5d68ad9599bc586b316d7b1729e9a9a58696d2942f690919f644f0"
+    },
+    {
+      "index": 1,
+      "previousHash": "009ed6a11e5d68ad9599bc586b316d7b1729e9a9a58696d2942f690919f644f0",
+      "merkleRoot": "631854553d5fecb6541f927fd5a46927a6e1cf4f4ba69cc80015f10ce100685f",
+      "txCount": 1,
+      "timestamp": 1700000001,
+      "difficulty": 2,
+      "target": "00ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "transactions": [
+        {
+          "id": "TX02",
+          "from": "A",
+          "to": "C",
+          "amount": 70,
+          "nonce": 0,
+          "memo": "KARYA02"
+        }
+      ],
+      "nonce": 618,
+      "hash": "00b4a8137b2621e00dcda4832f1325af6e595ff5248db18861ae9137a7fe7df0"
+    },
+    {
+      "index": 2,
+      "previousHash": "00b4a8137b2621e00dcda4832f1325af6e595ff5248db18861ae9137a7fe7df0",
+      "merkleRoot": "dbc1b4c900ffe48d575b5da5c638040125f65db0fe3e24494b76ea986457d986",
+      "txCount": 0,
+      "timestamp": 1700000002,
+      "difficulty": 2,
+      "target": "00ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "transactions": [],
+      "nonce": 255,
+      "hash": "007e8f26cfb097983843ca17cfb0427b1bf9f5b755312d265aa8159c8ab04402"
+    }
+  ]
+}

@@ -1,0 +1,150 @@
+{
+  "best_k": 5,
+  "val": {
+    "1": 0.8857142857142857,
+    "3": 0.9553267347807578,
+    "5": 0.9769016328156113,
+    "7": 0.9553267347807578
+  },
+  "test_acc": 0.8409090909090909,
+  "test_macro_f1": 0.8354727398205659,
+  "cm_test": [
+    [
+      13,
+      2,
+      0
+    ],
+    [
+      0,
+      15,
+      0
+    ],
+    [
+      2,
+      3,
+      9
+    ]
+  ],
+  "cm_val": [
+    [
+      15,
+      0,
+      0
+    ],
+    [
+      0,
+      15,
+      0
+    ],
+    [
+      0,
+      1,
+      13
+    ]
+  ],
+  "report": {
+    "lingkaran": {
+      "precision": 0.8666666666666667,
+      "recall": 0.8666666666666667,
+      "f1-score": 0.8666666666666667,
+      "support": 15.0
+    },
+    "segitiga": {
+      "precision": 0.75,
+      "recall": 1.0,
+      "f1-score": 0.8571428571428571,
+      "support": 15.0
+    },
+    "persegi": {
+      "precision": 1.0,
+      "recall": 0.6428571428571429,
+      "f1-score": 0.782608695652174,
+      "support": 14.0
+    },
+    "accuracy": 0.8409090909090909,
+    "macro avg": {
+      "precision": 0.8722222222222222,
+      "recall": 0.8365079365079365,
+      "f1-score": 0.8354727398205659,
+      "support": 44.0
+    },
+    "weighted avg": {
+      "precision": 0.8693181818181818,
+      "recall": 0.8409090909090909,
+      "f1-score": 0.8366741953698476,
+      "support": 44.0
+    }
+  },
+  "reload_pred_same": true,
+  "reload_proba_same": true,
+  "model_predict_ms": 1.7677047649999622,
+  "fail": {
+    "putih_kosong": "ditolak: Foreground kosong: asumsi segmentasi dilanggar",
+    "dua_bentuk": "prediksi 'persegi' (seharusnya di luar cakupan)",
+    "latar_gelap": "foreground penuh, prediksi persegi",
+    "latar_bertekstur": "prediksi persegi"
+  },
+  "errors": [
+    {
+      "image_id": "test_0_011",
+      "aktual": "lingkaran",
+      "prediksi": "segitiga"
+    },
+    {
+      "image_id": "test_0_013",
+      "aktual": "lingkaran",
+      "prediksi": "segitiga"
+    },
+    {
+      "image_id": "test_2_000",
+      "aktual": "persegi",
+      "prediksi": "segitiga"
+    },
+    {
+      "image_id": "test_2_002",
+      "aktual": "persegi",
+      "prediksi": "lingkaran"
+    },
+    {
+      "image_id": "test_2_008",
+      "aktual": "persegi",
+      "prediksi": "segitiga"
+    },
+    {
+      "image_id": "test_2_010",
+      "aktual": "persegi",
+      "prediksi": "segitiga"
+    },
+    {
+      "image_id": "test_2_014",
+      "aktual": "persegi",
+      "prediksi": "lingkaran"
+    }
+  ],
+  "n": {
+    "train": 119,
+    "val": 44,
+    "test": 44
+  },
+  "rejected": [
+    {
+      "image_id": "test_2_004",
+      "split": "test",
+      "label": "persegi",
+      "alasan": "Foreground kosong: asumsi segmentasi dilanggar"
+    },
+    {
+      "image_id": "train_2_022",
+      "split": "train",
+      "label": "persegi",
+      "alasan": "Foreground kosong: asumsi segmentasi dilanggar"
+    },
+    {
+      "image_id": "val_2_013",
+      "split": "val",
+      "label": "persegi",
+      "alasan": "Foreground kosong: asumsi segmentasi dilanggar"
+    }
+  ],
+  "val_acc": 0.9772727272727273
+}

@@ -1,0 +1,84 @@
+=== BUKTI EKSEKUSI UTS MINGGU 8 ===
+Nama: Subulus Salam | NIM: 246651014
+Tanggal: 2026-11-25 23:01:44
+
+=== LOG EKSEKUSI UTS TIM4201 - KASUS A: StudyCredit (ERC-20) ===
+Waktu eksekusi (UTC): 2026-11-25T08:18:00.510Z
+Lingkungan: ganache 7.9.2 (EVM lokal), hardfork shanghai, chainId 1337
+Kompilator: solc 0.8.24, optimizer aktif runs 200, evmVersion shanghai, OpenZeppelin Contracts 5.0.2
+Akun A (administrator/deployer): 0x90F8bf6A479f320ead074411a4B0e7944Ea8c9C1
+Akun B (pengguna/pemilik saldo) : 0xFFcf8FDEE72ac11b5c542428B35EEF5769C409f0
+Akun C (penerima)               : 0x22d491Bde2303f2f43325b2108D26f1eAbA1e32b
+Semua akun berupa EOA; Value setiap transaksi = 0.
+
+--- LANGKAH 1: Deployment (A, initialOwner = A) ---
+  Pengirim: A | konstruktor StudyCredit(initialOwner=0x90F8bf6A479f320ead074411a4B0e7944Ea8c9C1)
+  Alamat kontrak: 0xe78A0F7E598Cc8b0Bb87894B0F60dD2a88d6a8Ab | txHash: 0x08718bc186ae123e7a4b8e3c6919ff359d35c8af670754b977dc717f06b29149 | block: 1 | status: 1 | gasUsed: 673811
+  Pembacaan state setelah deploy:
+  [COCOK] name(): prediksi=StudyCredit | aktual=StudyCredit
+  [COCOK] symbol(): prediksi=SDC | aktual=SDC
+  [COCOK] decimals(): prediksi=18 | aktual=18
+  [COCOK] owner() = A: prediksi=0x90F8bf6A479f320ead074411a4B0e7944Ea8c9C1 | aktual=0x90F8bf6A479f320ead074411a4B0e7944Ea8c9C1
+  [COCOK] totalSupply() (unit terkecil): prediksi=1000000000000000000000 | aktual=1000000000000000000000
+  [COCOK] balanceOf(A): prediksi=1000000000000000000000 | aktual=1000000000000000000000
+  [COCOK] balanceOf(B): prediksi=0 | aktual=0
+  [COCOK] balanceOf(C): prediksi=0 | aktual=0
+
+--- LANGKAH 2: A menerbitkan 100 SDC ke B (mintCredit) ---
+  Pengirim: A (0x90F8bf6A479f320ead074411a4B0e7944Ea8c9C1) | fungsi: mintCredit(B, 100000000000000000000 [=100.0 SDC])
+  txHash: 0xcd6c4696c083da57f5250ef7aed08b27f35c7fe299cc79209db682184423ecb9 | block: 2 | status: 1 (sukses) | gasUsed: 53559
+  Event: Transfer(0x0000000000000000000000000000000000000000, B, 100000000000000000000 [=100.0 SDC])
+  State sesudah: A=1000.0 B=100.0 C=0.0 totalSupply=1100.0 allowance(B->A)=0.0 SDC | block=2
+  [COCOK] balanceOf(B): prediksi=100000000000000000000 | aktual=100000000000000000000
+  [COCOK] totalSupply(): prediksi=1100000000000000000000 | aktual=1100000000000000000000
+
+--- LANGKAH 3: B mentransfer 25 SDC ke C ---
+  Pengirim: B (0xFFcf8FDEE72ac11b5c542428B35EEF5769C409f0) | fungsi: transfer(C, 25000000000000000000 [=25.0 SDC])
+  txHash: 0x483c2ad6840de4a128c1c09b4f478e860f7161450f8a008f6fcfb1ad365e5045 | block: 3 | status: 1 (sukses) | gasUsed: 51604
+  Event: Transfer(B, C, 25000000000000000000 [=25.0 SDC])
+  State sesudah: A=1000.0 B=75.0 C=25.0 totalSupply=1100.0 allowance(B->A)=0.0 SDC | block=3
+  [COCOK] balanceOf(B): prediksi=75000000000000000000 | aktual=75000000000000000000
+  [COCOK] balanceOf(C): prediksi=25000000000000000000 | aktual=25000000000000000000
+
+--- LANGKAH 4: B approve A sebesar 40 SDC ---
+  Pengirim: B (0xFFcf8FDEE72ac11b5c542428B35EEF5769C409f0) | fungsi: approve(A, 40000000000000000000 [=40.0 SDC])
+  txHash: 0x2fd5f7fd21ced161174334499c9b6ec3c1dc3dc429d3a4833f8ee2e409fad66b | block: 4 | status: 1 (sukses) | gasUsed: 46379
+  Event: Approval(B, A, 40000000000000000000 [=40.0 SDC])
+  State sesudah: A=1000.0 B=75.0 C=25.0 totalSupply=1100.0 allowance(B->A)=40.0 SDC | block=4
+  [COCOK] allowance(B, A): prediksi=40000000000000000000 | aktual=40000000000000000000
+  [COCOK] balanceOf(B) (approve tidak mengubah saldo): prediksi=75000000000000000000 | aktual=75000000000000000000
+  [COCOK] balanceOf(C): prediksi=25000000000000000000 | aktual=25000000000000000000
+
+--- LANGKAH 5: A transferFrom B ke C sebesar 15 SDC ---
+  Pengirim: A (0x90F8bf6A479f320ead074411a4B0e7944Ea8c9C1) | fungsi: transferFrom(B, C, 15000000000000000000 [=15.0 SDC])
+  txHash: 0x31895c73231bfb8b707bb2fc2bc487cc3173d55dcc195ff9736bbee4ac2545ff | block: 5 | status: 1 (sukses) | gasUsed: 40573
+  Event: Transfer(B, C, 15000000000000000000 [=15.0 SDC])
+  State sesudah: A=1000.0 B=60.0 C=40.0 totalSupply=1100.0 allowance(B->A)=25.0 SDC | block=5
+  [COCOK] balanceOf(A): prediksi=1000000000000000000000 | aktual=1000000000000000000000
+  [COCOK] balanceOf(B): prediksi=60000000000000000000 | aktual=60000000000000000000
+  [COCOK] balanceOf(C): prediksi=40000000000000000000 | aktual=40000000000000000000
+  [COCOK] totalSupply(): prediksi=1100000000000000000000 | aktual=1100000000000000000000
+  [COCOK] allowance(B, A) akhir: prediksi=25000000000000000000 | aktual=25000000000000000000
+
+State akhir rangkaian utama: A=1000.0 B=60.0 C=40.0 totalSupply=1100.0 allowance(B->A)=25.0 SDC | block=5
+
+========== KASUS NEGATIF ==========
+
+--- KASUS NEGATIF 1: B mencoba mintCredit 1 SDC tanpa hak administrator ---
+  Pengirim: B | fungsi: mintCredit(B, 1000000000000000000 [=1.0 SDC])
+  Hasil simulasi/estimasi: DITOLAK sebelum transaksi ditambang
+  Error: OwnableUnauthorizedAccount(B)
+  State sebelum: A=1000.0 B=60.0 C=40.0 totalSupply=1100.0 allowance(B->A)=25.0 SDC | block=5
+  State sesudah: A=1000.0 B=60.0 C=40.0 totalSupply=1100.0 allowance(B->A)=25.0 SDC | block=5
+  State tetap (termasuk nomor blok): YA
+
+--- KASUS NEGATIF 2: B mencoba transfer 61 SDC ke C (saldo B = 60 SDC) ---
+  Pengirim: B | fungsi: transfer(C, 61000000000000000000 [=61.0 SDC])
+  Hasil simulasi/estimasi: DITOLAK sebelum transaksi ditambang
+  Error: ERC20InsufficientBalance(B, 60000000000000000000 [=60.0 SDC], 61000000000000000000 [=61.0 SDC])
+  State sebelum: A=1000.0 B=60.0 C=40.0 totalSupply=1100.0 allowance(B->A)=25.0 SDC | block=5
+  State sesudah: A=1000.0 B=60.0 C=40.0 totalSupply=1100.0 allowance(B->A)=25.0 SDC | block=5
+  State tetap (termasuk nomor blok): YA
+
+--- KASUS NEGATIF 3: A mencoba transferFrom B ke C sebesar 26 SDC (allowance = 25 SDC) ---
+  Pengirim: A | fungsi: transferFrom(B, C, 26000000000000000000 [=26.0 SDC])

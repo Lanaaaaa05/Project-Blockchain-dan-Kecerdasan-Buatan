@@ -106,8 +106,16 @@ PakFarman/
 
 - Gunakan akun Hardhat default untuk pengembangan lokal, **BUKAN private key asli**.
 - Semua secret disimpan di `.env` (tidak di-commit). Lihat `.env.example` di tiap modul.
-- Untuk Sepolia: jalankan script deploy dengan `--network sepolia` setelah mengisi
-  `SEPOLIA_RPC_URL` dan `DEPLOYER_PRIVATE_KEY` di `.env`.
+- **Pemisahan Mode Lokal & Sepolia**: Frontend ([`contracts.js`](03_Source/frontend/src/config/contracts.js)) memisahkan alamat kontrak berdasarkan `chainId` MetaMask (`31337` untuk Hardhat localhost `0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512`, dan `11155111` untuk Sepolia `0xFa65FD2cFf89bf08A011712b80C362d2f1Da9bc0`) agar UI tidak mengirim transaksi ke jaringan yang salah.
+- Untuk Sepolia: jalankan script deploy dengan `--network sepolia` setelah mengisi `SEPOLIA_RPC_URL` dan `DEPLOYER_PRIVATE_KEY` di `.env`.
+
+## Verifikasi Muat Model & Pengujian (2026-12-06)
+
+- **Uji Muat Model & 1 Inferensi** (`python verify_model.py --image ..\..\02_Data_dan_Aset\dummy_test\raw\ulin\sesi01_sample_01.jpg`): Model `v1.0.0-mobilenetv2` termuat dan menjalankan inferensi dalam `28.56 ms` (output aktual: `tidak yakin / di luar kelas`, confidence `43.48%`).
+- **Dataset & Katalog** (`pytest 02_Data_dan_Aset/tests/test_tahap2.py -v`): `2 passed`.
+- **Model & Backend API** (`pytest tests/test_tahap3.py tests/test_tahap4.py -v`): `3 passed` + `7 passed`.
+- **Smart Contract** (`npx hardhat test`): `16 passing`.
+- **Frontend Build** (`npm run build`): `vite build` sukses (`dist/`).
 
 ## Disclaimer
 

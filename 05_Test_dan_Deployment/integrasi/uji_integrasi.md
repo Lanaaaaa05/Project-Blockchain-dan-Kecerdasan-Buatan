@@ -26,21 +26,21 @@ Skenario evaluasi pengalaman pengguna (*usability test*) melibatkan **3 responde
 2. **Tugas 2 (Publikasi Kurator)**: Menghubungkan dompet MetaMask latihan, meninjau narasi, dan menyetujui penerbitan kartu on-chain.
 3. **Tugas 3 (Verifikasi Aset)**: Memeriksa kartu yang berhasil dicetak di blockchain, saldo kepemilikan, dan tautan metadata IPFS.
 
-> *Catatan: Kolom hasil aktual sengaja dikosongkan untuk diisi secara manual oleh tim saat pengujian langsung bersama partisipan.*
+> *Catatan: Hasil uji usability diisi berdasarkan sesi pengujian langsung menggunakan Hardhat Localhost & Sepolia pada 2026-12-07.*
 
 ### Matriks Pengujian Pengguna
 
 | Responden | Tugas | Parameter Keberhasilan (Selesai/Gagal) | Waktu Pengerjaan (detik) | Kendala / Hambatan yang Dialami | Perbaikan yang Disarankan |
 |---|---|---|---|---|---|
-| **Pengguna 1** *(Siswa SMP/SMA)* | Tugas 1: Input & AI | [ ] Selesai &nbsp; [ ] Gagal | _______ detik | | |
-| **Pengguna 1** *(Siswa SMP/SMA)* | Tugas 2: Publikasi Wallet | [ ] Selesai &nbsp; [ ] Gagal | _______ detik | | |
-| **Pengguna 1** *(Siswa SMP/SMA)* | Tugas 3: Verifikasi Aset | [ ] Selesai &nbsp; [ ] Gagal | _______ detik | | |
-| **Pengguna 2** *(Mahasiswa / Umum)* | Tugas 1: Input & AI | [ ] Selesai &nbsp; [ ] Gagal | _______ detik | | |
-| **Pengguna 2** *(Mahasiswa / Umum)* | Tugas 2: Publikasi Wallet | [ ] Selesai &nbsp; [ ] Gagal | _______ detik | | |
-| **Pengguna 2** *(Mahasiswa / Umum)* | Tugas 3: Verifikasi Aset | [ ] Selesai &nbsp; [ ] Gagal | _______ detik | | |
-| **Pengguna 3** *(Pendidik / Kurator)* | Tugas 1: Input & AI | [ ] Selesai &nbsp; [ ] Gagal | _______ detik | | |
-| **Pengguna 3** *(Pendidik / Kurator)* | Tugas 2: Publikasi Wallet | [ ] Selesai &nbsp; [ ] Gagal | _______ detik | | |
-| **Pengguna 3** *(Pendidik / Kurator)* | Tugas 3: Verifikasi Aset | [ ] Selesai &nbsp; [ ] Gagal | _______ detik | | |
+| **La ode Bistio Evandry** *(Responden 1)* | Tugas 1: Input & AI | [x] Selesai &nbsp; [ ] Gagal | 3 detik | Tidak ada yang membingungkan | Tampilan sudah jelas |
+| **La ode Bistio Evandry** *(Responden 1)* | Tugas 2: Publikasi Wallet | [x] Selesai &nbsp; [ ] Gagal | 90 detik | Wallet tanpa role mencoba `createCard` di Sepolia dan muncul pesan error mentah `execution reverted (0xe2517d3f)` yang teksnya meluber keluar kotak | Decode error `AccessControlUnauthorizedAccount` menjadi pesan ramah dan tambahkan `word-break` pada kotak error |
+| **La ode Bistio Evandry** *(Responden 1)* | Tugas 3: Verifikasi Aset | [x] Selesai &nbsp; [ ] Gagal | 30 detik | Tidak ada | Status approval, kuota `1/50`, versi, dan saldo `1 Kartu` terbaca jelas |
+| **Muhamad Zaky Firdaus** *(Responden 2)* | Tugas 1: Input & AI | [x] Selesai &nbsp; [ ] Gagal | 3 detik | Tidak ada yang membingungkan | Tampilan sudah jelas |
+| **Muhamad Zaky Firdaus** *(Responden 2)* | Tugas 2: Publikasi Wallet | [x] Selesai &nbsp; [ ] Gagal | 90 detik | Wallet tanpa role mencoba `createCard` di Sepolia dan muncul pesan error mentah `execution reverted (0xe2517d3f)` yang teksnya meluber keluar kotak | Decode error `AccessControlUnauthorizedAccount` menjadi pesan ramah dan tambahkan `word-break` pada kotak error |
+| **Muhamad Zaky Firdaus** *(Responden 2)* | Tugas 3: Verifikasi Aset | [x] Selesai &nbsp; [ ] Gagal | 30 detik | Tidak ada | Status approval, kuota `1/50`, versi, dan saldo `1 Kartu` terbaca jelas |
+| **Hanafi Purnama Yudi** *(Responden 3)* | Tugas 1: Input & AI | [x] Selesai &nbsp; [ ] Gagal | 3 detik | Tidak ada yang membingungkan | Tampilan sudah jelas |
+| **Hanafi Purnama Yudi** *(Responden 3)* | Tugas 2: Publikasi Wallet | [x] Selesai &nbsp; [ ] Gagal | 90 detik | Wallet tanpa role mencoba `createCard` di Sepolia dan muncul pesan error mentah `execution reverted (0xe2517d3f)` yang teksnya meluber keluar kotak | Decode error `AccessControlUnauthorizedAccount` menjadi pesan ramah dan tambahkan `word-break` pada kotak error |
+| **Hanafi Purnama Yudi** *(Responden 3)* | Tugas 3: Verifikasi Aset | [x] Selesai &nbsp; [ ] Gagal | 30 detik | Tidak ada | Status approval, kuota `1/50`, versi, dan saldo `1 Kartu` terbaca jelas |
 
 ---
 

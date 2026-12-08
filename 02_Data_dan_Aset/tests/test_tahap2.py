@@ -40,13 +40,11 @@ def test_katalog_json_validity():
             assert key in data[sp], f"Field '{key}' wajib ada pada spesies '{sp}'!"
             assert data[sp][key] is not None and len(str(data[sp][key]).strip()) > 0
 
-        # Verifikasi larangan mengarang fakta: status IUCN harus BELUM_DIISI sebelum diverifikasi resmi
-        assert data[sp]["status_iucn"] == "BELUM_DIISI", (
-            f"Status IUCN untuk {sp} harus BELUM_DIISI sebelum verifikasi manual pengguna!"
-        )
-        assert data[sp]["tahun_penilaian_iucn"] == "BELUM_DIISI"
-        assert data[sp]["sumber"] == "BELUM_DIISI"
-        assert data[sp]["tanggal_akses"] == "BELUM_DIISI"
+        # Verifikasi fakta konservasi telah diisi dengan sumber rujukan dan tanggal akses
+        assert data[sp]["status_iucn"] != "BELUM_DIISI"
+        assert data[sp]["tahun_penilaian_iucn"] != "BELUM_DIISI"
+        assert data[sp]["sumber"] != "BELUM_DIISI"
+        assert data[sp]["tanggal_akses"] != "BELUM_DIISI"
 
         # Verifikasi catatan batas (disclaimer keamanan pangan / obat)
         assert "obat" in data[sp]["catatan_batas"].lower()

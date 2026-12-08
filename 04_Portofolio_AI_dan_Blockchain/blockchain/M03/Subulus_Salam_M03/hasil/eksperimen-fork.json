@@ -1,0 +1,54 @@
+{
+  "tie_workSama": {
+    "adopted": false,
+    "reason": "equal work: incumbent kept",
+    "workIncumbent": "256",
+    "workCandidate": "256",
+    "saldo": {
+      "A": 30,
+      "B": 70,
+      "C": 0
+    },
+    "nonce": {
+      "A": 1,
+      "B": 0,
+      "C": 0
+    },
+    "total": 100
+  },
+  "reorg_setelahBlokKosongB2": {
+    "adopted": true,
+    "reason": "candidate has more accumulated work",
+    "workIncumbent": "256",
+    "workCandidate": "512",
+    "saldo": {
+      "A": 30,
+      "B": 0,
+      "C": 70
+    },
+    "nonce": {
+      "A": 1,
+      "B": 0,
+      "C": 0
+    },
+    "total": 100
+  },
+  "cabangA_validSendiri": {
+    "valid": true,
+    "saldo": {
+      "A": 30,
+      "B": 70,
+      "C": 0
+    }
+  },
+  "chainInvalidLebihPanjang": {
+    "adopted": false,
+    "reason": "candidate invalid: account nonce mismatch",
+    "panjangBlok": 3
+  },
+  "contohKonfirmasi": {
+    "txTinggi": 3,
+    "tipTinggi": 5,
+    "konfirmasi": 3
+  }
+}

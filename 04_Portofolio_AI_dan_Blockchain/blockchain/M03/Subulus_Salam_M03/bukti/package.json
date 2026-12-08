@@ -1,0 +1,17 @@
+{
+  "name": "simulator-blockchain-pow-minggu03",
+  "version": "1.0.0",
+  "description": "Simulator blockchain Proof of Work sederhana untuk praktikum Teknologi Blockchain Minggu 3 (PTIM035P)",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test",
+    "demo": "node demo.js",
+    "benchmark": "node benchmark.js",
+    "tugas2": "node eksperimen-body.js",
+    "tugas3": "node benchmark-variasi.js",
+    "tugas4": "node eksperimen-konflik.js",
+    "tugas5": "node eksperimen-fork.js"
+  }
+}

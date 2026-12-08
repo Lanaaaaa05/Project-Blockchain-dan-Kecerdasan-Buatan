@@ -1,0 +1,35 @@
+{
+  "catatan": "elapsedMs bergantung perangkat; attempts deterministik untuk header sama",
+  "hasil": [
+    {
+      "d": 1,
+      "target": "0fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "nonce": 8,
+      "attempts": 9,
+      "elapsedMs": 0.213,
+      "hash": "086172403bf046b3dc1f40c2f89ad05562e12ca7139e494289060702db269bee",
+      "ekspektasi16pangkatD": 16,
+      "workPerBlok": "16"
+    },
+    {
+      "d": 2,
+      "target": "00ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "nonce": 23,
+      "attempts": 24,
+      "elapsedMs": 0.137,
+      "hash": "009ed6a11e5d68ad9599bc586b316d7b1729e9a9a58696d2942f690919f644f0",
+      "ekspektasi16pangkatD": 256,
+      "workPerBlok": "256"
+    },
+    {
+      "d": 3,
+      "target": "000fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "nonce": 4410,
+      "attempts": 4411,
+      "elapsedMs": 17.041,
+      "hash": "00032b259479f82eb6e387ef36c1606e31cb7be41497e20802c3e31e196450fd",
+      "ekspektasi16pangkatD": 4096,
+      "workPerBlok": "4096"
+    }
+  ]
+}

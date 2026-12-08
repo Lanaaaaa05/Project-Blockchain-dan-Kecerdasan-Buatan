@@ -1,0 +1,17 @@
+{
+  "name": "ptim035p-minggu2-hash-signature-merkle",
+  "version": "1.0.0",
+  "description": "Lab Minggu 2 Teknologi Blockchain: hash, signature, dan Merkle proof (Node.js + Ethers).",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test crypto-lab.test.js",
+    "demo": "node demo.js",
+    "hash": "node eksperimen-hash.js",
+    "tugas": "node tugas-mandiri.js"
+  },
+  "dependencies": {
+    "ethers": "6.17.0"
+  }
+}

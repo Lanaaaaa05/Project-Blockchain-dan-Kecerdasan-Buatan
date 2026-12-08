@@ -1,0 +1,127 @@
+{
+  "lingkungan": {
+    "node": "v22.23.5",
+    "platform": "linux-x64",
+    "backend": "eth-lite (pengganti lokal; paket ethers tidak terpasang)"
+  },
+  "hash": {
+    "sha256_POLNES": "738cd9d5c86744a38720dde136b091f67909015e8a6c8bcaf3b146e87157bffa",
+    "sha256_Polnes": "9b7c0f3e00d582c30e68503cb6d1cbd9793bdf16b23b2be8ece2fa918a29d1c0",
+    "changedBits": 124,
+    "dari": 256,
+    "keccak256_POLNES": "725406638e78428521d6b4c020ee618e7e8bd0408148111cb80e7848dfd3eeba",
+    "sha3_256_POLNES": "a62b4573c96eef4af2fd7e7acec8a839789f6b2fa30c13b3adf85ba561d14528",
+    "spasiAkhir": {
+      "sha256": "1bde73986297c8336420290e095bac007507f7ef09aa1a3f42d58ea2d1a365b0",
+      "changedBits": 126
+    },
+    "newline": {
+      "sha256": "eb4b984a54476c1769bb1736143fced58a5a4a306b9e1975e32bb0575399d865",
+      "changedBits": 138
+    }
+  },
+  "serialisasi": {
+    "canonicalTX01": "[1,\"TX01\",\"Studio-A\",\"video-01-demo\",\"display\"]",
+    "urutanKeyDiubah_canonicalSama": true,
+    "fieldTambahanDitolak": true,
+    "leafAsli": "b1dc4e3ef8b4e4fdc9b46f8028e84100979d7abad27470602b60bfc62fd935b7",
+    "leafCreatorDiubah": "bfb4e030994c96ea20b91246acc4c9382c74193fe27ccb86d0175c2c19c6ff50",
+    "leafBerubah": true
+  },
+  "tree": {
+    "panjangTingkat": [
+      4,
+      2,
+      1
+    ],
+    "daun": [
+      "b1dc4e3ef8b4e4fdc9b46f8028e84100979d7abad27470602b60bfc62fd935b7",
+      "53b829d36d12845ef787215fd0a553eca66cd87fc461c371ac09fedfb3028bfb",
+      "fe15147f41ea8107185e481e070a685426d0f0e53c65800edf6d64f3acdff19e",
+      "ae018568535e7d0f1ec5bc89d705e503aa17b0bc27b784f42e06c96b74343181"
+    ],
+    "P01": "3b55363cd56a53bcbddc041390ce94f2dc5dcd5fcfe3dd025c6c73e5c5cd2ba9",
+    "P23": "2eb1c5efc16027f611dbf98899afcc160337a99707e757b67ae45ee64629ba86",
+    "root": "ef468a6d165e03efc2af00550ed3b70d04e58d3bc5f3b615b284bcbd8c748c5e",
+    "rootSamaDenganReferensi": true
+  },
+  "treeLisensiTX02Diubah": {
+    "L0_berubah": false,
+    "L1_berubah": true,
+    "L2_berubah": false,
+    "L3_berubah": false,
+    "P01_berubah": true,
+    "P23_berubah": false,
+    "root_berubah": true,
+    "rootBaru": "935fd84f7f923aa7d34623af8a925acbd384758894a5155c697c87d1d2b968e8",
+    "datasetDikembalikan_rootSamaLagi": true
+  },
+  "proofTX03": {
+    "indeks": 2,
+    "proof": [
+      {
+        "side": "right",
+        "hash": "ae018568535e7d0f1ec5bc89d705e503aa17b0bc27b784f42e06c96b74343181"
+      },
+      {
+        "side": "left",
+        "hash": "3b55363cd56a53bcbddc041390ce94f2dc5dcd5fcfe3dd025c6c73e5c5cd2ba9"
+      }
+    ],
+    "positif": true,
+    "recordLisensiDiubah": false,
+    "arahSiblingPertamaDiubah": false,
+    "rootNol": false,
+    "pembandingSalah_rootDariTreeTermanipulasi": true
+  },
+  "batas": {
+    "tigaDaun": {
+      "panjangTingkat": [
+        3,
+        2,
+        1
+      ],
+      "root": "b6183ef4a2a7613e087448277b84f58c93396a4166e41464684603cd55a71834",
+      "samaDenganEmpatDaun_daunKeempatDuplikat": true,
+      "proofTX03": [
+        {
+          "side": "right",
+          "hash": "fe15147f41ea8107185e481e070a685426d0f0e53c65800edf6d64f3acdff19e"
+        },
+        {
+          "side": "left",
+          "hash": "3b55363cd56a53bcbddc041390ce94f2dc5dcd5fcfe3dd025c6c73e5c5cd2ba9"
+        }
+      ],
+      "proofTX03_valid": true
+    },
+    "satuDaun": {
+      "panjangTingkat": [
+        1
+      ],
+      "rootSamaDenganDaun": true,
+      "proof": [],
+      "proofKosongValid": true,
+      "recordLainDenganProofKosong": false
+    },
+    "datasetKosongDitolak": true
+  },
+  "signature": {
+    "address": "0x1938753A21d1f7855EcC3310692b088FD515A726",
+    "publicKey": "0x04c20a7a2ebca7188b8a06e6747f67463b5513a5c5b166d78d2096a17d57f0be591c8b3bcc5dfbbbaf992726f2def16603e8e9804672aff5501316adf2d1a42898",
+    "alamatLatihanLain": "0x02D64fEe11B77F1a0cc3928Dd8140aE714D2B8eB",
+    "statement": "MEDIA-LAB:v1:merkle-root:alg=sha256-tag00/01:odd=duplicate-last:count=4:root=ef468a6d165e03efc2af00550ed3b70d04e58d3bc5f3b615b284bcbd8c748c5e",
+    "signature": "0xeebc7c7997ae0c5fcc1d21c44d2785027bbb9ae20fda5dfdb0328ffbf57fc9c93e120aafe9dd501bb9cc5967cfa2592d4a4ce21fe0ef594de86616a6c6ac44221c",
+    "recoveredAddress": "0x1938753A21d1f7855EcC3310692b088FD515A726",
+    "valid": true,
+    "tampered": false,
+    "recoveredPesanDiubah": "0x5F44192B59890B2d3312437585d417ecFF54970B",
+    "alamatLainSebagaiExpected": false,
+    "catatan": "valid=true hanya bila alamat pulihan sama dengan expectedAddress; address & signature berubah tiap eksekusi (akun acak)."
+  },
+  "gabungan": {
+    "signerCocok": true,
+    "proofTX03": true
+  },
+  "dibuatPada": "2026-11-21T08:34:54.549Z"
+}

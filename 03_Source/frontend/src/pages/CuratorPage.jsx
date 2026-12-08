@@ -129,11 +129,13 @@ function CuratorPage({ account, chainId, roles, contractHook }) {
       const bal = await contractHook.getBalance(recipient, cid);
       setFinalCard({ ...card, balance: bal });
     } catch (err) {
-      let msg = err.message;
-      if (msg.includes("CardAlreadyExists")) msg = "Card ID sudah digunakan di blockchain. Harap gunakan ID kartu unik lain.";
-      else if (msg.includes("AccessControlUnauthorizedAccount")) msg = "Akun MetaMask Anda tidak memiliki wewenang (Role Publisher/Curator).";
-      else if (msg.includes("ExceedsMaxSupply")) msg = "Jumlah mint melebihi batas kuota maksimum kartu.";
-      else if (msg.includes("user rejected") || msg.includes("ACTION_REJECTED")) msg = "Transaksi dibatalkan oleh pengguna di MetaMask.";
+      const errName = contractHook.parseError ? contractHook.parseError(err) : "";
+      let msg = err.message || "";
+      const combined = `${errName} ${msg}`;
+      if (combined.includes("CardAlreadyExists")) msg = "Card ID sudah digunakan di blockchain. Harap gunakan ID kartu unik lain.";
+      else if (combined.includes("AccessControlUnauthorizedAccount")) msg = "Akun MetaMask Anda tidak memiliki wewenang (Role Publisher/Curator).";
+      else if (combined.includes("ExceedsMaxSupply")) msg = "Jumlah mint melebihi batas kuota maksimum kartu.";
+      else if (combined.includes("user rejected") || combined.includes("ACTION_REJECTED")) msg = "Transaksi dibatalkan oleh pengguna di MetaMask.";
       setTxError(msg);
     }
   };

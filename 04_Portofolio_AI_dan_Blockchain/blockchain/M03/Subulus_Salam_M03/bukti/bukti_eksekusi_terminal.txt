@@ -1,0 +1,66 @@
+=== BUKTI EKSEKUSI MINGGU 3 ===
+Nama: Subulus Salam | NIM: 246651014 | Kelas: TIM 5A
+Tanggal: 2026-11-25 23:01:44
+
+--- demo.js ---
+Genesis d=2      : nonce 23; hash 009ed6a1…
+A1 (TX01)         : nonce 36; saldo A/B/C = 30/70/0
+B1 (TX02)         : nonce 618; saldo A/B/C = 30/0/70
+TX01+TX02 1 blok  : PoW true; valid false; account nonce mismatch
+TX02 nonce=1      : PoW true; valid false; insufficient balance
+Work sama (A vs B): adopted false; equal work: incumbent kept
+B + blok kosong   : work B 512 vs A 256; adopted true; saldo 30/0/70
+Tersimpan: hasil/demo.json
+
+--- blockchain.test.js (21 tests) ---
+✔ 01 target T(d) = floor(MAX / 16^d) dan berawalan d nol heksadesimal (0.8171ms)
+✔ 02 work per blok = 16, 256, 4096 untuk d = 1, 2, 3 (0.5743ms)
+✔ 03 difficulty di luar 0..4 atau bukan bilangan bulat ditolak (0.3222ms)
+✔ 04 perbandingan target memakai BigInt (batas inklusif h <= T) (0.1037ms)
+✔ 05 hash blok 64 karakter heksadesimal dan memenuhi target (0.1684ms)
+✔ 06 genesis deterministik: nonce 23 dan hash berawalan 009ed6a1 (sama dengan referensi modul) (0.3322ms)
+✔ 07 mining deterministik: input sama menghasilkan blok sama; timestamp parent + 1 (0.299ms)
+✔ 08 budget mining habis menghasilkan error (0.1984ms)
+✔ 09 root pohon kosong = SHA256(byte 0x02) (0.158ms)
+✔ 10 urutan transaksi mengubah root; ganjil menggandakan node terakhir sehingga txCount wajib diikat (1.5199ms)
+✔ 11 ubah memo tanpa hitung ulang root ditolak (body commitment) (1.3665ms)
+✔ 12 chain valid: TX01 -> saldo 30/70/0, nonce A=1, work 256 (0.4464ms)
+✔ 13 previousHash yang salah ditolak; blok lama tidak terhubung ke keturunan baru (0.5274ms)
+✔ 14 genesis berbeda dari yang diharapkan ditolak (1.2723ms)
+✔ 15 miner tidak boleh memilih difficulty lebih kecil dari expectedDifficulty (0.2509ms)
+✔ 16 hash header yang dimanipulasi ditolak (hash tidak sesuai perhitungan ulang) (0.2513ms)
+✔ 17 TX01+TX02 dalam satu blok: PoW lolos tetapi validasi gagal (account nonce mismatch) (0.8218ms)
+✔ 18 TX02 nonce 1: ditolak karena insufficient balance (bukan nonce) (4.2155ms)
+✔ 19 work sama: incumbent dipertahankan (adopted false) (0.5138ms)
+✔ 20 reorg: B + blok kosong -> work 512 > 256, adopted, saldo 30/0/70 (bukan 30/70/70) (0.3192ms)
+✔ 21 chain invalid lebih panjang tetap ditolak; konfirmasi = H - h + 1 (4.1543ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 113.3216
+
+--- blockchain.extra.test.js (2 tests) ---
+✔ X1 transfer valid setelah TX01: B->C 20 nonce 0 => saldo 30/50/20, total tetap 100 (3.8232ms)
+✔ X2 transfer melebihi saldo: A->C 31 nonce 1 setelah TX01 => insufficient balance (2.6062ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 84.0629
+
+--- benchmark.js ---
+┌─────────┬───┬───────┬──────────┬───────────┬────────────┐
+│ (index) │ d │ nonce │ attempts │ elapsedMs │ ekspektasi │
+├─────────┼───┼───────┼──────────┼───────────┼────────────┤
+│ 0       │ 1 │ 8     │ 9        │ 0.248     │ 16         │
+│ 1       │ 2 │ 23    │ 24       │ 0.147     │ 256        │
+│ 2       │ 3 │ 4410  │ 4411     │ 21.767    │ 4096       │
+└─────────┴───┴───────┴──────────┴───────────┴────────────┘
+Tersimpan: hasil/benchmark.json

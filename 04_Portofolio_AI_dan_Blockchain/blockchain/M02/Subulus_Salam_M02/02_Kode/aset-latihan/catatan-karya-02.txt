@@ -1,0 +1,4 @@
+Catatan karya MM02
+Judul: Sketsa Dermaga Mahakam
+Pembuat: Studio-Kayan (label latihan)
+Deskripsi: berkas teks latihan untuk dihash SHA-256 pada tugas mandiri Minggu 2.

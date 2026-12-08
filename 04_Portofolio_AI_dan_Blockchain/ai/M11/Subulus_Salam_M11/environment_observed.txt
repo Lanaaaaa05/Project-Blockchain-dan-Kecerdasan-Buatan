@@ -1,0 +1,10 @@
+Lingkungan yang tersedia saat penyusunan laporan:
+Python: 3.13.5
+PyTorch: 2.10.0+cpu
+torchvision: 0.25.0+cpu
+Pillow: 12.3.0
+NumPy: 2.3.5
+OpenCV: 4.13.0
+CUDA tersedia: False
+
+Catatan: lingkungan ini berbeda dari profil konservatif pada modul (Python 3.10, torch 2.1.2, torchvision 0.16.2). NST/Real-ESRGAN tidak dijalankan di lingkungan ini karena bobot tidak tersedia dan unduhan gagal.

@@ -1,0 +1,47 @@
+=== BUKTI DEPLOYMENT MINGGU 4 ===
+Nama: Subulus Salam | NIM: 246651014
+Tanggal: 2026-11-25 23:01:44
+
+# Pengujian lokal (Hardhat in-process EVM, hardfork shanghai) -- BUKAN Remix VM dan BUKAN Sepolia
+chainId 31337 | akun A (deployer) 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266 | akun B 0x70997970C51812dc3A010C7d01b50e0d17dc79C8
+compiler: 0.8.30+commit.73712a01.Emscripten.clang, optimizer disabled, evmVersion shanghai
+
+## Lab A - HelloWorld
+[deploy HelloWorld] hash=0x1c6892627ee6448968ed10ca848e2e339cedcb26411cf0adcb65b80278431653 block=1 status=1 gasLimit=403823 gasUsed=403823 effGasPrice=1875000000 wei fee=757168125000000 wei (0.000757168125 ETH)
+  alamat deploy HelloWorld: 0x5FbDB2315678afecb367f032d93F642f64180aa3
+getMessage awal: Hello, Blockchain!
+[HelloWorld setMessage("Studio POLNES") oleh A] hash=0x09ac76178425d9c3f85c796932d22ac95c65b7868ed8ca2541f7dc22c8e74c4f block=2 status=1 gasLimit=27687 gasUsed=27687 effGasPrice=1768569543 wei fee=48966384937041 wei (0.000048966384937041 ETH)
+getMessage sesudah: Studio POLNES
+[HelloWorld setMessage("Unit B") oleh B] hash=0xa6e92e5f5a7b56657c92628bd0155a54b67d8f0cbf366e32960e6b986f4c6f71 block=3 status=1 gasLimit=27603 gasUsed=27603 effGasPrice=1672675679 wei fee=46170866767437 wei (0.000046170866767437 ETH)
+getMessage sesudah akun B: Unit B
+
+## Lab B - SimpleStorage
+[deploy SimpleStorage #1] hash=0x0f9487abe9784025a224e601aa7795f2ef695fed1d8200ea6453d64d032d6ae0 block=4 status=1 gasLimit=117683 gasUsed=117683 effGasPrice=1588745952 wei fee=186968389869216 wei (0.000186968389869216 ETH)
+  alamat deploy SimpleStorage #1: 0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0
+get awal: 0
+[SimpleStorage set(42) oleh A] hash=0x8ed9bd91f562ec0ef815812534b6524967f0ce76528a1db7dd893bab764ab957 block=5 status=1 gasLimit=43696 gasUsed=43696 effGasPrice=1515730087 wei fee=66231341881552 wei (0.000066231341881552 ETH)
+get: 42
+[SimpleStorage set(100) oleh A] hash=0x63229927f3a46016ea13a05f6a20d91b300bfd4cc245e069c561ec167ccfece0 block=6 status=1 gasLimit=26596 gasUsed=26596 effGasPrice=1451451621 wei fee=38602807312116 wei (0.000038602807312116 ETH)
+get: 100
+baca ulang 3x tanpa write: nilai=100 | blok sebelum=6, sesudah=6 (tidak ada blok baru)
+[SimpleStorage set(7) oleh B] hash=0x39017ed475ef9016b4929f98aedc5cac96ed4cc52f0e3556aba974d98bc49e1e block=7 status=1 gasLimit=26596 gasUsed=26596 effGasPrice=1395120226 wei fee=37104617530696 wei (0.000037104617530696 ETH)
+get sesudah akun B: 7
+set(-1) ditolak saat encoding (sebelum broadcast): INVALID_ARGUMENT value out-of-bounds
+blok setelah percobaan set(-1): 7 (tidak ada transaksi terbentuk)
+[deploy SimpleStorage #2] hash=0xcc304d37476513530e0e5fc28914f2160e52c86ddffeb4d2f82f998472c2a9cc block=8 status=1 gasLimit=117683 gasUsed=117683 effGasPrice=1345817770 wei fee=158379872626910 wei (0.00015837987262691 ETH)
+  alamat deploy SimpleStorage #2: 0x5FC8d32690cc91D4c39d9d3abcBD16989F875707
+instance #2 get: 0 | instance #1 get: 7
+selector set(uint256): 0x60fe47b1 | calldata set(42): 0x60fe47b1000000000000000000000000000000000000000000000000000000000000002a
+
+## Lab C - out of gas
+eth_sendTransaction melaporkan galat dari node: Transaction ran out of gas | hash: 0xebf95ae9ed92bdd01d7ae9414f785022ae20c5131014eecabd3f2d21d3b1eaf8
+[SimpleStorage set(101) gasLimit=22000 (out of gas)] hash=0xebf95ae9ed92bdd01d7ae9414f785022ae20c5131014eecabd3f2d21d3b1eaf8 block=9 status=0 gasUsed=22000 fee=28664453180000 wei (0.00002866445318 ETH)
+storage sebelum=7, sesudah=7 | nonce A sebelum=6, sesudah=7
+
+## Tugas 2 - varian HelloWorldNIM
+[deploy HelloWorldNIM] hash=0x3a1fcf67bcd1c23f7dd58070ec5c2a41e02ebaae01ca3158481a046ef8eb9f99 block=10 status=1 gasLimit=448524 gasUsed=448524 effGasPrice=1265119016 wei fee=567436241532384 wei (0.000567436241532384 ETH)
+  alamat deploy HelloWorldNIM: 0xa513E6E4b8f2a923D98304ec87F64353C4D5C853
+varian getMessage: Halo Studio POLNES - NIM NIM_ISI_DI_SINI
+instance lama HelloWorld getMessage: Unit B (tidak berubah)
+alamat lama != alamat varian: true
+runtime code on-chain HelloWorld == runtime bytecode artifak (selain metadata/immutable): 2922 hex chars vs 2922 true

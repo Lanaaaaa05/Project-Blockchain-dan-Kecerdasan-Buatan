@@ -1,0 +1,81 @@
+{
+  "stateAwal": {
+    "balances": {
+      "A": 100,
+      "B": 0,
+      "C": 0
+    },
+    "nonces": {
+      "A": 0,
+      "B": 0,
+      "C": 0
+    }
+  },
+  "kasus1_TX01_TX02_nonce0": {
+    "valid": false,
+    "error": "account nonce mismatch",
+    "txId": "TX02"
+  },
+  "kasus2_TX02_nonce1": {
+    "valid": false,
+    "error": "insufficient balance",
+    "txId": "TX02"
+  },
+  "chainHanyaTX01": {
+    "valid": true,
+    "state": {
+      "balances": {
+        "A": 30,
+        "B": 70,
+        "C": 0
+      },
+      "nonces": {
+        "A": 1,
+        "B": 0,
+        "C": 0
+      }
+    }
+  },
+  "traceState": {
+    "awal": {
+      "balances": {
+        "A": 100,
+        "B": 0,
+        "C": 0
+      },
+      "nonces": {
+        "A": 0,
+        "B": 0,
+        "C": 0
+      }
+    },
+    "sesudahTX01": {
+      "balances": {
+        "A": 30,
+        "B": 70,
+        "C": 0
+      },
+      "nonces": {
+        "A": 1,
+        "B": 0,
+        "C": 0
+      }
+    },
+    "errorTX02Nonce0": "account nonce mismatch",
+    "errorTX02Nonce1": "insufficient balance",
+    "akhirSetelahPenolakan": {
+      "balances": {
+        "A": 30,
+        "B": 70,
+        "C": 0
+      },
+      "nonces": {
+        "A": 1,
+        "B": 0,
+        "C": 0
+      }
+    },
+    "totalSupply": 100,
+    "errorTX01": null
+  }
+}

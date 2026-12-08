@@ -1,0 +1,44 @@
+{
+  "tone": {
+    "samples": 16000,
+    "rms": 0.4157,
+    "peak": 0.6159,
+    "logmel_shape": [
+      64,
+      97
+    ],
+    "mfcc_shape": [
+      20,
+      97
+    ],
+    "n_frames_rumus": 97
+  },
+  "chirp": {
+    "samples": 16000,
+    "rms": 0.208,
+    "peak": 0.3133,
+    "logmel_shape": [
+      64,
+      97
+    ],
+    "mfcc_shape": [
+      20,
+      97
+    ],
+    "n_frames_rumus": 97
+  },
+  "burst": {
+    "samples": 16000,
+    "rms": 0.0724,
+    "peak": 0.7315,
+    "logmel_shape": [
+      64,
+      97
+    ],
+    "mfcc_shape": [
+      20,
+      97
+    ],
+    "n_frames_rumus": 97
+  }
+}

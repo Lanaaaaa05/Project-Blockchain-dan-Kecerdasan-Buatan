@@ -1,0 +1,8 @@
+{
+  "mse_rgb_0_255": 188.46848678588867,
+  "psnr_rgb_db": 25.37841617249861,
+  "width": 512,
+  "height": 512,
+  "channels": 3,
+  "border_crop": 0
+}

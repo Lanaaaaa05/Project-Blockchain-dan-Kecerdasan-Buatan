@@ -1,0 +1,184 @@
+{
+  "lingkungan": {
+    "node": "v22.23.5",
+    "backend": "eth-lite (pengganti lokal; paket ethers tidak terpasang)"
+  },
+  "dataset": {
+    "jumlahRecord": 8,
+    "idUnik": true,
+    "semuaLolosSchema": true,
+    "digestBerkasNyata": [
+      {
+        "id": "MM02",
+        "berkas": "aset-latihan/catatan-karya-02.txt",
+        "ukuranByte": 168,
+        "sha256Berkas": "c389e136f63be1039e39a036a224c50e2b4ee4956ec60df9177bbdc5f8b71a5d",
+        "assetDigestCocok": true
+      },
+      {
+        "id": "MM05",
+        "berkas": "aset-latihan/poster-05.png",
+        "ukuranByte": 5776,
+        "sha256Berkas": "5178c480b8eba283c377675d39749599e5a19c77a9c2019599121c7daa94e8dc",
+        "assetDigestCocok": true
+      },
+      {
+        "id": "MM07",
+        "berkas": "aset-latihan/catatan-karya-07.txt",
+        "ukuranByte": 167,
+        "sha256Berkas": "ce27747c78cb78f2502b52dbc1fae3967ace8c8a20265fe92c92058a3ab1afe4",
+        "assetDigestCocok": true
+      }
+    ],
+    "placeholder": [
+      "MM01",
+      "MM03",
+      "MM04",
+      "MM06",
+      "MM08"
+    ]
+  },
+  "tree": {
+    "panjangTingkat": [
+      8,
+      4,
+      2,
+      1
+    ],
+    "root": "1817e893f5e847b2d55d722a4dc9e077978c0698b363e6ef0b659c9cae6f661a"
+  },
+  "proof": [
+    {
+      "id": "MM02",
+      "indeks": 1,
+      "jumlahSibling": 3,
+      "proof": [
+        {
+          "side": "left",
+          "hash": "72ada5c213f3f763ed7ddebbfbdf20678d7440f591a0746859322a0913fbe1b0"
+        },
+        {
+          "side": "right",
+          "hash": "7950d6d55af9753be3b5002b894509342458bf6162a01477c71c2890f7a42e15"
+        },
+        {
+          "side": "right",
+          "hash": "8a3a24853a31d097f1b2a59c6446467ffd557613e709bc858037601744da8a87"
+        }
+      ],
+      "positif": true,
+      "recordBerubah_license": false,
+      "recordBerubah_assetDigest": false,
+      "arahSalah": false,
+      "rootSalah": false,
+      "recordLainDenganProofIni": false
+    },
+    {
+      "id": "MM05",
+      "indeks": 4,
+      "jumlahSibling": 3,
+      "proof": [
+        {
+          "side": "right",
+          "hash": "b937844ff6af5fe2511172ad16ea30e6e98beccc66e45bc92bc42d13bc036579"
+        },
+        {
+          "side": "right",
+          "hash": "6e7a696d75cfdbd6c130802edaf28598820d029f74375d00d0ad92ced6fe7439"
+        },
+        {
+          "side": "left",
+          "hash": "15b193e905fe8b9d9ae0e346d03c2c6e3b4ed1007f1f45b3003795538c4993ca"
+        }
+      ],
+      "positif": true,
+      "recordBerubah_license": false,
+      "recordBerubah_assetDigest": false,
+      "arahSalah": false,
+      "rootSalah": false,
+      "recordLainDenganProofIni": false
+    },
+    {
+      "id": "MM07",
+      "indeks": 6,
+      "jumlahSibling": 3,
+      "proof": [
+        {
+          "side": "right",
+          "hash": "60fe640054c5344f9b4ac9b2678e3f560c9d0dde12c4b3017572538e898e09db"
+        },
+        {
+          "side": "left",
+          "hash": "071b976e44af01eac4865d14400140c93434ae9f61f166b437ca1fb0d7e308aa"
+        },
+        {
+          "side": "left",
+          "hash": "15b193e905fe8b9d9ae0e346d03c2c6e3b4ed1007f1f45b3003795538c4993ca"
+        }
+      ],
+      "positif": true,
+      "recordBerubah_license": false,
+      "recordBerubah_assetDigest": false,
+      "arahSalah": false,
+      "rootSalah": false,
+      "recordLainDenganProofIni": false
+    }
+  ],
+  "signature": {
+    "signerAddress": "0xE759a26c9a55f3599E7BA15d7D3a43Dba0CAd361",
+    "alamatLain": "0x76d68e1A0315dC8C488dD74aEC51049caAb26bc8",
+    "statement": "MEDIA-LAB:v1:merkle-root:alg=sha256-tag00/01:odd=duplicate-last:count=8:root=1817e893f5e847b2d55d722a4dc9e077978c0698b363e6ef0b659c9cae6f661a",
+    "signature": "0xb15ddbd93065f2f78330226ff993527d10a5a5bd75df731568b7da0dfd7fa4433ba16ec33f700f8724e39de2d500ac514d3a3241e45e7c77b2f08f0357be23d81c",
+    "alamatPulihan": "0xE759a26c9a55f3599E7BA15d7D3a43Dba0CAd361",
+    "expectedSigner_valid": true,
+    "alamatLain_valid": false,
+    "countDiubah_valid": false,
+    "rootDiubah_valid": false,
+    "gabungan_proofMM05": true
+  },
+  "limaRecord": {
+    "panjangTingkat": [
+      5,
+      3,
+      2,
+      1
+    ],
+    "root": "11cd506183981c2cee493f56952080a4e57754c727c8d659513265bfc1a7987b",
+    "jumlahSiblingPerRecord": [
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "proofRecordKelima": [
+      {
+        "side": "right",
+        "hash": "7e7400537080aabd60d2bdf88c16c09e596cc04fceae0ea07e07446c8f199b25"
+      },
+      {
+        "side": "right",
+        "hash": "53e8434c40ccd28a75f79b5f94431556a439879994057c5962e31f94a272ba46"
+      },
+      {
+        "side": "left",
+        "hash": "15b193e905fe8b9d9ae0e346d03c2c6e3b4ed1007f1f45b3003795538c4993ca"
+      }
+    ],
+    "siblingRecordKelimaAdalahDirinya": true,
+    "semuaProofValid": true,
+    "rootSamaDenganEnamRecord_keenamDuplikatKelima": true,
+    "pernyataanBerbeda_count5vs6": true
+  },
+  "satuRecord": {
+    "panjangTingkat": [
+      1
+    ],
+    "rootSamaDenganHashDaun": true,
+    "proof": [],
+    "positif": true,
+    "recordLain": false,
+    "proofSiblingPalsuTidakMemulihkanRoot": false
+  },
+  "dibuatPada": "2026-11-21T08:34:54.837Z"
+}

@@ -1,0 +1,24 @@
+✔ 01 SHA-256("abc") sesuai known-answer test NIST (1.033151ms)
+✔ 02 Keccak-256 string kosong sesuai known-answer test (1.796863ms)
+✔ 03 SHA3-256 berbeda dari Keccak-256 untuk input yang sama (0.458675ms)
+✔ 04 avalanche POLNES vs Polnes: digest sesuai dan 124 dari 256 bit berbeda (0.226502ms)
+✔ 05 canonical record pertama dan tidak bergantung urutan key objek (0.214575ms)
+✔ 06 schema menolak field tambahan, field hilang, dan nilai bukan string (0.362118ms)
+✔ 07 mengubah nilai creator mengubah hash daun (0.705222ms)
+✔ 08 buildTree: tingkat [4,2,1] dan root sama dengan referensi (0.490693ms)
+✔ 09 dataset kosong ditolak (0.334205ms)
+✔ 10 proof TX03: right L3 lalu left P01, dan verifikasi positif (0.613795ms)
+✔ 11 kasus negatif: record diubah, arah salah, root nol (root tepercaya dijaga) (0.436738ms)
+✔ 12 validasi format proof dan root (TypeError) (0.252786ms)
+✔ 13 tiga daun (duplicate-odd) dan satu daun (proof kosong) (0.269236ms)
+✔ 14 signature: valid true, pesan diubah false, alamat lain false (222.669226ms)
+✔ 15 [baru] dataset 8 record: digest berkas nyata cocok, proof 3 record, 4 kasus negatif (1.186615ms)
+✔ 16 [baru] lima record dan satu record: kebijakan ganjil, ambiguitas count, batas proof (0.681281ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 296.64806
