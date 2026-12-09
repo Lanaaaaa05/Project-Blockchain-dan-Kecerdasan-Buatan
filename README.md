@@ -16,6 +16,28 @@ melalui kartu edukasi digital berbasis NFT (ERC-1155). Alur:
 
 Tiga spesies: **Ulin**, **Anggrek Hitam**, **Kantong Semar**.
 
+## Tangkapan Layar Aplikasi
+
+### 1. Halaman utama siswa
+
+<img src="06_Laporan_dan_Demo/screenshots/01_halaman_siswa.png" alt="Halaman utama siswa KonservaBorneo dengan unggah gambar dan pilihan jenjang narasi" width="640">
+
+Halaman masuk siswa menyediakan unggah gambar, pilihan jenjang SMP/SMA, dan informasi verifikasi kartu melalui wallet. Tidak ada wallet yang terhubung pada tangkapan ini.
+
+### 2. Fitur inti: hasil AI tidak yakin
+
+<img src="06_Laporan_dan_Demo/screenshots/AI.png" alt="Hasil CNN pada foto pohon dengan status tidak yakin dan skor tiga kelas" width="640">
+
+Foto contoh menghasilkan status **tidak yakin / di luar kelas**, dengan skor tertinggi 37,4%. Antarmuka menampilkan skor untuk Ulin, Kantong Semar, dan Anggrek Hitam. Hasil ini memerlukan pemeriksaan kurator sebelum dijadikan materi kartu edukasi; label spesies belum terkonfirmasi.
+
+### 3. Transaksi smart contract dan status kartu
+
+<img src="06_Laporan_dan_Demo/screenshots/smartChain.png" alt="Tampilan transaksi createCard, approveCard, mintCard, dan status kartu setelah penerbitan" width="640">
+
+Tampilan memperlihatkan ringkasan transaksi `createCard`, `approveCard`, dan `mintCard`, beserta hash transaksi dan gas yang ditampilkan aplikasi. Status kartu menunjukkan persetujuan kurator, edisi pertama, jumlah terbit 5 dari kuota 50, dan saldo penerima 5 kartu. Keberhasilan transaksi tidak membuktikan kebenaran biologis metadata.
+
+**Izin penggunaan:** foto pada screenshot AI adalah karya sendiri milik anggota tim yang mengonfirmasi kepemilikannya dan mengizinkan publikasinya dalam percakapan proyek. Ketiga screenshot ini diizinkan untuk ditampilkan pada README dan katalog publik AI dan Blockchain. Rincian dicatat di [register izin](06_Laporan_dan_Demo/artikel_jictra/Register_Izin.csv).
+
 ## Prasyarat
 
 | Tool | Versi Minimum |

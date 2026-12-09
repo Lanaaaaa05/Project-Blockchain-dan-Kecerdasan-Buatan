@@ -1,0 +1,118 @@
+CATATAN BUKTI DAN VERIFIKASI DRAF KONSERVABORNEO
+Tanggal penyusunan: 9 Desember 2026
+Status: draf untuk telaah dosen; belum dikirim, belum diajukan ke jurnal.
+
+BERKAS HASIL
+- Draf_Artikel_KonservaBorneo_JICTRA.docx: artikel bahasa Inggris berdasarkan template-Review.doc lokal.
+- Ringkasan_Isi_dan_Keterbatasan.docx: ringkasan bahasa Indonesia untuk penelaah.
+- Draf_Balasan_Email.txt: teks email; status perubahan README dan izin disampaikan apa adanya.
+- Register_Izin.csv: asal materi, status izin, privasi, dan tindak lanjut; tidak mengarang izin.
+- README.md pada root repo: tiga screenshot lama dirujuk dengan keterangan; tidak diduplikasi.
+
+JEJAK KLAIM KE BUKTI (path relatif terhadap root repo)
+1. Perbandingan sintetis:
+   03_Source/backend/results/metrics.json
+   MobileNetV2 accuracy 0.43333333333333335; macro_f1 0.40238095238095234.
+   SVM accuracy 0.6; macro_f1 0.5892857142857143.
+   Train 60, val 15, test 30. Val frozen 0.6666666666666666 dan fine-tuned 0.3333333333333333; checkpoint a_frozen.
+   Angka benar 13/30 dan 18/30 dihitung dari accuracy * 30; bukan eksekusi eksperimen baru.
+2. Sifat data dan pemisahan:
+   02_Data_dan_Aset/dummy_test/manifest_dummy.csv
+   02_Data_dan_Aset/scripts/create_dummy_data.py
+   02_Data_dan_Aset/scripts/build_manifest.py
+   Inspeksi CSV: 105 baris = 15 train asli sintetis + 45 augmentasi train + 15 val + 30 test.
+   Irisan id_sesi train/val, train/test, val/test kosong; augmentasi di luar train berjumlah nol.
+   Generator menggunakan warna kelas serta teks kelas/sesi/sampel; ini bukan benchmark foto botani.
+3. Arsitektur dan fitur:
+   03_Source/backend/training/model_cnn.py
+   03_Source/backend/training/model_svm.py
+   03_Source/backend/training/dataset.py
+   CNN PyTorch, input 224x224, dropout 0.2, tiga output.
+   SVM pipeline StandardScaler + SVC RBF, C=1.0 pada train.py.
+   Agregasi fitur dalam kode menghasilkan 76 (64 HSV + 12 GLCM), bukan docstring lama 88.
+   Parameter default training tidak dinyatakan sebagai invocation yang telah dibuktikan.
+4. Ambang dan foto nyata:
+   03_Source/backend/verify_model.py: ambang 0.60 pada skor maksimum softmax.
+   03_Source/backend/results/real_sample_inference.json: 5 foto, semua uncertain.
+   05_Test_dan_Deployment/integrasi/ai_e2e_results.json: 20 foto, semua uncertain; confidence 0.3420-0.4364.
+   Kelompok nominal: 6 ulin, 5 anggrek_hitam, 4 kantong_semar, 5 OOD.
+   Lima contoh sebelumnya bertumpang tindih dengan kumpulan 20; tidak dijumlahkan menjadi 25.
+   05_Test_dan_Deployment/integrasi/run_ai_e2e_tests.py memilih expected_group untuk mensimulasikan pilihan kurator pada target; OOD memakai raw_label.
+   Tidak ada bukti 20 keputusan ahli atau akurasi setelah kurasi.
+5. Layanan narasi:
+   03_Source/backend/results/llm_scenarios_result.json: 10/10 skenario lulus.
+   03_Source/backend/tests/llm_scenarios.py
+   03_Source/backend/app/services/llm_service.py
+   Provider/model saat eksekusi tidak disimpan dalam log. Ada adapter lokal deterministik dan adapter OpenAI; jangan klaim log membuktikan evaluasi LLM eksternal.
+   02_Data_dan_Aset/katalog_konservaborneo.json: kolom sumber/status konservasi belum lengkap.
+   Artikel tidak menetapkan fakta IUCN/Kew atau memberi klaim obat/konsumsi.
+6. Pengujian terbaru dan kegagalan:
+   05_Test_dan_Deployment/integrasi/ai_e2e_results.json: 11 kasus lulus, bertanggal 7 Desember 2026; pemeriksaan fungsi berbeda dari akurasi.
+   05_Test_dan_Deployment/integrasi/backend_e2e_results.json: 37/41 lulus, 4 gagal, pin_mode MOCK_LOCAL, bertanggal 8 Desember 2026.
+   Kasus gagal BE-CLS-02, BE-CLS-03, BE-E2E-02, BE-E2E-03 terkait raw label anggrek_hitam dan kantong_semar serta ekspektasi downstream.
+   Tidak menutupi kegagalan dengan klaim semua tes lulus.
+7. Kontrak dan transaksi:
+   03_Source/contracts/contracts/KonservaCard.sol
+   03_Source/contracts/test/KonservaCard.test.js
+   05_Test_dan_Deployment/blockchain/security_review.md
+   Review terdahulu menyebut 16 tests lulus, 100% statements/functions/lines, 95% branches.
+   03_Source/contracts/coverage.json yang dirujuk dokumen lain tidak ada pada checkout ini; nilai coverage hanya dilaporkan sebagai klaim review terdahulu, tidak diverifikasi ulang.
+   05_Test_dan_Deployment/integrasi/demo-flow-output.json: cardId 101, approved true, quota 50, issued/balance 5, URI dummy.
+   03_Source/scripts/ipfs-output.json: is_mock true pada gambar/metadata; bukan bukti CID produksi.
+   05_Test_dan_Deployment/blockchain/deployment_sepolia.json: deployment tercatat, tiga role pada satu alamat. Tidak ada klaim independensi kurator/penerbit.
+   Tidak dilakukan permintaan chain baru atau pengukuran gas baru. Receipt, alamat, dan CID tidak dibuat-buat.
+8. Celah alur UI:
+   03_Source/frontend/src/pages/CuratorPage.jsx
+   editedNarrative dapat disunting, tetapi handleFullPipeline memakai URI manual atau mock dan tidak mengirim teks tersebut ke endpoint pinning.
+   createCard pada handler memakai previousCardId=0. Kontrak mendukung versi, tetapi UI utama belum membuktikan alur revisi itu.
+   Halaman siswa/kurator meminta narasi memakai label tampilan; label uncertain tidak termasuk tiga label valid endpoint narrative.
+   Tidak ada perubahan kode aplikasi di tahap penulisan ini.
+9. Hak gambar dan peserta:
+   Register_Izin.csv merinci screenshot, 20 foto contoh, fixture sintetis, dan catatan peserta tanpa menyalin nama peserta.
+   05_Test_dan_Deployment/integrasi/uji_integrasi.md memuat data usability beridentitas. Pada 9 Desember 2026 pengguna mengonfirmasi melalui percakapan bahwa ketiga responden adalah teman sekelas dan telah memberikan izin, berdasarkan informasi rekannya. Pengguna kemudian memperjelas bahwa izin tersebut mencakup penggunaan hasil dalam artikel tanpa nama. Konfirmasi percakapan dicatat sebagai sumber; bentuk/tanggal persetujuan langsung peserta tetap BELUM_DIISI, tanpa mengklaim formulir bertanda tangan atau persetujuan komite etik.
+   Artikel kini memuat hasil agregat tanpa nama dari log usability 7 Desember 2026: tiga peserta ditandai selesai pada masing-masing dari tiga tugas; waktu tiap peserta identik, yaitu 3, 90, dan 30 detik. Catatan task wallet memuat penolakan createCard dari akun tanpa role dan pesan error meluber. Tanda selesai tidak diartikan transaksi publikasi berhasil. Identitas dan kutipan peserta tidak dimuat. Sampel kecil, waktu/catatan identik, dan metode timing/bantuan yang tidak dirinci disebut sebagai batasan. Tidak ada klaim hasil belajar atau usability populasi umum.
+   Status izin tidak disimpulkan dari temuan di Google atau string lisensi generik pada metadata mock.
+
+SUMBER EKSTERNAL YANG DIPERIKSA
+- Template lokal: template-Review.doc; dikonversi ke DOCX untuk memakai style dan margin, sumber asli tidak diubah.
+- JICTRA Author Guidelines: https://journals.itb.ac.id/index.php/jictra/guide
+- JICTRA Submissions: https://journals.itb.ac.id/index.php/jictra/about/submissions
+- MobileNetV2: https://arxiv.org/abs/1801.04381
+- Selective classification: https://arxiv.org/abs/1705.08500
+- Scikit-learn: https://jmlr.org/papers/v12/pedregosa11a.html
+- ERC-1155: https://eips.ethereum.org/EIPS/eip-1155
+- Access control: https://docs.openzeppelin.com/contracts/5.x/access-control
+- IPFS CIDs: https://docs.ipfs.tech/concepts/content-addressing/
+- Google tentang verifikasi lisensi gambar: https://support.google.com/websearch/answer/29508?hl=en
+Sumber diperiksa pada 9 Desember 2026. Tidak ada klaim verifikasi indeks Scopus atau jaminan penerimaan jurnal.
+Pedoman daring dan template lokal mempunyai rincian panjang/format berbeda; draf mengikuti template lokal yang diminta dan berada di bawah batas 15 halaman template pada render pemeriksaan.
+
+PEMERIKSAAN DOKUMEN (BUKAN UJI ULANG APLIKASI)
+- DOCX artikel dan ringkasan dibuka secara terprogram dan dirender dengan LibreOffice headless untuk inspeksi tata letak.
+- Margin/gaya judul, body, abstrak, tabel, referensi, serta penomoran baris berasal dari template-review.
+- Header/footer contoh penerbit diganti identitas draf; tidak mencantumkan tanggal accepted, DOI jurnal, atau copyright penerbit seolah artikel terbit.
+- Pilihan awal memakai gambar putih sintetis; atas permintaan pengguna, screenshot kedua kemudian diganti AI.png (hasil tidak yakin pada foto pohon) dan ketiga smartChain.png (transaksi/status kartu). Pengguna kemudian mengonfirmasi bahwa foto pada AI.png adalah karya sendiri dan mengizinkan publikasi screenshot pilihan; README/register telah diperbarui. Foto itu tidak direproduksi dalam artikel.
+- Tautan gambar README dicek terhadap berkas lokal. Pengguna kemudian mengizinkan commit/push; status remote harus diperiksa setelah operasi Git.
+
+CARA MEMBUKA DAN MEMERIKSA
+Dari root repo, buka kedua DOCX melalui Microsoft Word atau LibreOffice.
+Perintah konversi PDF opsional (hanya pemeriksaan dokumen; tidak menjalankan aplikasi/tes):
+  libreoffice --headless --convert-to pdf --outdir /tmp/konservaborneo-review 06_Laporan_dan_Demo/artikel_jictra/Draf_Artikel_KonservaBorneo_JICTRA.docx
+  libreoffice --headless --convert-to pdf --outdir /tmp/konservaborneo-review 06_Laporan_dan_Demo/artikel_jictra/Ringkasan_Isi_dan_Keterbatasan.docx
+Buka README.md dalam Markdown Preview untuk memeriksa tiga gambar dan caption.
+Tidak perlu menjalankan training, pytest, Hardhat, pengujian integrasi, atau deployment untuk meninjau paket ini.
+
+WAJIB DIVERIFIKASI MANUAL SEBELUM PENGIRIMAN
+- Tim dan dosen menelaah isi artikel, kecocokan kesimpulan dengan log, daftar/urutan penulis, kontribusi, penulis korespondensi/email, pendanaan, konflik kepentingan, dan deklarasi AI.
+- Pengumpul gambar melengkapi URL sumber asli, kreator, jenis lisensi/izin, atribusi, dan bukti hak redistribusi masing-masing foto bila kelak hendak dipakai. Semua yang belum diketahui tetap BELUM_DIISI.
+- Izin screenshot pilihan untuk README/katalog publik sudah dikonfirmasi pengguna, yang juga menyatakan foto pada AI.png sebagai karya sendiri. Jangan meminta ulang izin tersebut.
+- Cakupan izin penggunaan hasil tanpa nama dalam artikel sudah dikonfirmasi tim. Pastikan penyajian agregat sesuai log; bila tersedia, lengkapi bentuk/tanggal persetujuan langsung peserta yang sebenarnya serta ketentuan etik institusi. Jangan meminta ulang izin yang telah dikonfirmasi atau menyatakan belum ada persetujuan. Jangan memperluas izin ini ke identitas peserta, gambar flora, atau screenshot publik.
+- Periksa Word pada perangkat pengirim untuk pemenggalan tabel/referensi, nomor halaman, karakter ilmiah, dan placeholder.
+- Pembukaan tautan README tanpa login harus diperiksa manual setelah push. Repo: https://github.com/Lanaaaaa05/Project-Blockchain-dan-Kecerdasan-Buatan
+- Email hanya draf. Jangan ajukan ke jurnal; tahap sekarang berhenti untuk telaah dosen/tim.
+
+PEMBARUAN IZIN DAN HASIL USABILITY
+Pengguna memperjelas izin pada 9 Desember 2026: mencakup hasil tanpa nama. Artikel, ringkasan, email, register izin, dan catatan ini diselaraskan. Ringkasan observasi ditambahkan sebagai bagian 3.4 dan Tabel 4, tanpa nama responden dan tanpa eksperimen baru.
+
+KOREKSI KEPEMILIKAN FOTO SCREENSHOT
+Pengguna mengonfirmasi foto pada screenshot AI sebagai karya sendiri dan mengizinkan publikasinya. Keterangan izin belum terverifikasi untuk foto screenshot itu telah dikoreksi pada README, artikel, ringkasan, email, dan register. Konfirmasi tidak diperluas ke foto lain yang belum diidentifikasi.
