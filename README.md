@@ -5,14 +5,9 @@
 
 ## Deskripsi Singkat
 
-Aplikasi web terdesentralisasi (DApp) untuk edukasi flora endemik Kalimantan
-melalui kartu edukasi digital berbasis NFT (ERC-1155). Alur:
+KonservaBorneo adalah prototipe kartu edukasi flora Kalimantan. Siswa mengunggah foto dan model menyarankan kategori flora. Alur penerbitan dirancang agar kurator memeriksa label dan narasi berbasis katalog, terutama saat model ragu. Dalam evaluasi, skrip masih menyimulasikan keputusan kurator.
 
-1. Upload foto flora → klasifikasi AI (CNN MobileNetV2)
-2. Narasi edukasi otomatis (LLM berbasis katalog)
-3. Kurasi dan koreksi oleh kurator manusia
-4. Pin metadata & gambar ke IPFS (Pinata)
-5. Mint kartu NFT ke blockchain (ERC-1155 via MetaMask)
+Evaluasi klasifikasi menggunakan 30 citra sintetis, terpisah dari demo foto nyata. Kontrak pintar ERC-1155 memeriksa kewenangan, status persetujuan, dan kuota sebelum kartu dicetak di jaringan uji. Tautan IPFS dalam demo masih berupa simulasi. Tautan tersebut dan transaksi yang berhasil tidak membuktikan bahwa gambar atau metadata dapat diakses melalui IPFS publik.
 
 Tiga spesies: **Ulin**, **Anggrek Hitam**, **Kantong Semar**.
 
@@ -24,19 +19,11 @@ Tiga spesies: **Ulin**, **Anggrek Hitam**, **Kantong Semar**.
 
 Halaman masuk siswa menyediakan unggah gambar, pilihan jenjang SMP/SMA, dan informasi verifikasi kartu melalui wallet. Tidak ada wallet yang terhubung pada tangkapan ini.
 
-### 2. Fitur inti: hasil AI tidak yakin
-
-<img src="06_Laporan_dan_Demo/screenshots/AI.png" alt="Hasil CNN pada foto pohon dengan status tidak yakin dan skor tiga kelas" width="640">
-
-Foto contoh menghasilkan status **tidak yakin / di luar kelas**, dengan skor tertinggi 37,4%. Antarmuka menampilkan skor untuk Ulin, Kantong Semar, dan Anggrek Hitam. Hasil ini memerlukan pemeriksaan kurator sebelum dijadikan materi kartu edukasi; label spesies belum terkonfirmasi.
-
-### 3. Transaksi smart contract dan status kartu
+### 2. Transaksi smart contract dan status kartu
 
 <img src="06_Laporan_dan_Demo/screenshots/smartChain.png" alt="Tampilan transaksi createCard, approveCard, mintCard, dan status kartu setelah penerbitan" width="640">
 
-Tampilan memperlihatkan ringkasan transaksi `createCard`, `approveCard`, dan `mintCard`, beserta hash transaksi dan gas yang ditampilkan aplikasi. Status kartu menunjukkan persetujuan kurator, edisi pertama, jumlah terbit 5 dari kuota 50, dan saldo penerima 5 kartu. Keberhasilan transaksi tidak membuktikan kebenaran biologis metadata.
-
-**Izin penggunaan:** foto pada screenshot AI adalah karya sendiri milik anggota tim yang mengonfirmasi kepemilikannya dan mengizinkan publikasinya dalam percakapan proyek. Ketiga screenshot ini diizinkan untuk ditampilkan pada README dan katalog publik AI dan Blockchain. Rincian dicatat di [register izin](06_Laporan_dan_Demo/artikel_jictra/Register_Izin.csv).
+Panel menampilkan pendaftaran edisi, persetujuan, dan pencetakan kartu. Kontrak mencatat 5 dari 50 kartu telah diterbitkan. Status persetujuan pada kontrak tidak membuktikan bahwa seorang ahli telah memeriksa label flora.
 
 ## Prasyarat
 
